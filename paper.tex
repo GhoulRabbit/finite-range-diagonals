@@ -1,0 +1,125 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}\raggedbottom\widowpenalty=6500\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}\newcommand{\D}{\mathrm{DNC}}\newcommand{\choice}{\mathrm C}
+\newcommand{\WKL}{\mathrm{WKL}}\newcommand{\leW}{\le_{\mathrm W}}
+\newcommand{\eqW}{\equiv_{\mathrm W}}\newcommand{\ltW}{<_{\mathrm W}}
+\newcommand{\fin}{\mathrm{fin}}\newcommand{\dom}{\operatorname{dom}}
+\hypersetup{pdftitle={Finite-range diagonals of enumerable equivalence relations},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Finite-range diagonals of enumerable equivalence relations\par}
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\end{center}
+\noindent\textbf{Abstract.} Every nontrivial equivalence relation admits a function taking just two values and sending each number outside its class. For a relation presented by positive information, the number of permitted outputs changes the uniform difficulty. We prove a strict Weihrauch hierarchy from arbitrary range through finite range without a supplied bound and then through each fixed bound. On relations with at least $k$ classes, the $k$-value problem is exactly discrete closed choice times $k$-valued diagonally noncomputable choice. For a fixed known finite number of classes the degree collapses to discrete closed choice. A single computable relation with a computable infinite transversal realizes all the corresponding diagonal mass problems. For each fixed finite bound the existence principle is equivalent to weak König's lemma over $\mathrm{RCA}_0$. These results address bounded-range versions of Bazhenov's Tianyuan Problem~25 and give bounds for the unrestricted problem.
+
+\smallskip\noindent\textit{Keywords.} Computably enumerable equivalence relations, diagonal functions, Weihrauch reducibility, PA degrees, reverse mathematics.
+
+\section{Two output values suffice, but finding them has a cost}
+Suppose pairs of equivalent natural numbers are being announced, and the resulting relation $E$ has at least two classes. A diagonal for $E$ is a total $f$ such that $\neg(x\,E\,f(x))$ for every $x$. Pick $a,b$ in different classes. Sending each member of $[a]_E$ to $b$ and all other numbers to $a$ gives a diagonal with two output values. To turn this observation into an algorithm one has to obtain suitable representatives and make each assignment from a stream that announces equivalences. Even an oracle that returns an arbitrary three-valued diagonal falls short of producing a two-valued one uniformly.
+
+At the 2025 Tianyuan workshop, Bazhenov asked for the degree-theoretic, reverse-mathematical and Weihrauch strength of finding diagonals of nontrivial computably enumerable equivalence relations, or ceers \cite[Problem 25]{tianyuan}. Badaev, Bazhenov, Kalmurzayev and Mustafa \cite{bbkm} had bounded the Turing degrees solving every computable instance between the PA and DNC degrees. We study what happens when the range of the answer is finite. The restriction concerns the number of actual labels $f(x)\in\N$. The labels themselves can be arbitrarily large.
+
+An input name lists all true pairs of an equivalence relation on $\N=\{0,1,\ldots\}$, with pauses and repetitions allowed. All relations in the represented space are enumerable relative to their names. Outputs have the usual Baire-space representation by their successive values. Let $D$ denote the unrestricted problem, $D_{\fin}$ the problem requiring a finite range, and $D_{\le k}$ the problem requiring at most $k$ different values. A $D_{\fin}$ answer contains no bound or finite list of values. We use ordinary Weihrauch reducibility: a computable preprocessor converts an input to an oracle instance, and a computable postprocessor uses the original input and any oracle solution. A product asks for simultaneous solutions to two instances. We use $\choice_{\N}$ for selecting a point from a nonempty subset of $\N$ given by its complement enumeration.
+
+\begin{theorem}\label{main}
+The following comparisons hold for every fixed $k\ge2$.
+\begin{enumerate}
+\item $D\ltW D_{\fin}\ltW D_{\le k+1}\ltW D_{\le k}$.
+\item Restricted to relations with at least $k$ classes, $D_{\le k}\eqW \choice_{\N}\times\D_k$. The same characterization holds on the infinite-class restriction. In particular $D_{\le2}\eqW\choice_{\N}\times\WKL$ on its entire domain.
+\item If the number $m\ge2$ of classes is fixed and known, each of $D,D_{\fin},D_{\le k}$ has degree $\choice_{\N}$ on that domain.
+\item The strongest natural-number-output problem reducible to any of these three problems on the original domain has degree $\choice_{\N}$. On the original domain $\choice_{\N}\times\D_{\N}\ltW D$.
+\end{enumerate}
+\end{theorem}
+Here $\D_k(p)$ consists of all functions $h:\N\to\{0,\ldots,k-1\}$ for which $h(n)\ne\varphi_n^p(n)$ whenever the right side is defined, using an acceptable numbering of oracle programs. Write $\D_{\N}$ for unrestricted labels and $\D_{\fin}$ for natural-number-valued DNC functions with finite range and no supplied bound. We use the classical results $\D_2\eqW\WKL$ \cite[Corollary 5.3]{bhk} and Jockusch's strict uniform hierarchy \cite[Theorem 6]{jockusch}: even for the empty oracle there is no single functional turning every $(k+1)$-valued DNC function into a $k$-valued one. The same paper gives the nonuniform Turing equivalence of the corresponding degree classes. The constructions below relate those classical results to the unknown labels in a ceer diagonal. The exact Weihrauch degree of unrestricted $D$ remains open here.
+
+\section{A single family of relations for three range requirements}
+First supply with the input an infinite transversal, by which we mean a sequence $(a_i)_{i\in\N}$ of pairwise inequivalent numbers. In this setting the analogues of $D,D_{\fin},D_{\le k}$ have degrees exactly $\D_{\N},\D_{\fin},\D_k$, respectively. We prove all three claims at once.
+
+\begin{lemma}\label{upper}
+Given an enumeration of $E$ and a transversal of length $k$ or $\N$, a matching DNC oracle produces a diagonal by relabelling its answers with the transversal.
+\end{lemma}
+\begin{proof}
+Provide the enumeration and transversal together as an oracle $p$. Uniformly in $x$, compile an index $e(x)$ which ignores its argument and waits for $x\,E\,a_i$ for some supplied index $i$, returning that $i$. There is at most one such index, and the infinite search is dovetailed. Set $f(x)=a_{h(e(x))}$. If the output were equivalent to $x$, the diagonal computation at $e(x)$ would return its forbidden value. For a fixed length use an oracle with range in $[0,k)$. For an infinite transversal, finite range of $h$ is preserved without knowing its size.
+\end{proof}
+
+\begin{lemma}\label{universal}
+Uniformly in $p$, a single $p$-c.e. equivalence relation $E_p$ with a specified computable infinite transversal has the following properties. Every diagonal computes a member of $\D_{\N}(p)$ by one fixed functional. Every finite-range diagonal computes a member of $\D_{\fin}(p)$ by another fixed functional, which also sends each diagonal with at most $k$ labels to a member of $\D_k(p)$ simultaneously for every $k$.
+\end{lemma}
+\begin{proof}
+Reserve all even numbers as sinks. In disjoint sets of odd numbers allocate one source $b(n)$ for each $n$, and another source $t(L,n)$ for every finite list $L$ of distinct labels and $n\in\N$. Use computable injective codings. When $\varphi_n^p(n)$ converges to $i$, draw an edge from $b(n)$ to $i$. From $t(L,n)$ draw an edge to $L_i$ if $i<|L|$. Enumerate the undirected equivalence closure of these edges. Each vertex has at most one outgoing edge, and distinct sinks lie in different components: the property of eventually reaching a designated sink is constant along each edge. The even numbers are the required transversal, including if cycles occur elsewhere.
+
+For an arbitrary diagonal $f$, the function $n\mapsto f(b(n))$ avoids $\varphi_n^p(n)$. With a finite-range $f$ there is a more informative procedure. For a given $n$ start with the list $L=(f(0))$. Query $y=f(t(L,n))$. If $y$ is new, append it to $L$ and repeat. When $y=L_j$ is already on the list, output its position $j$. For a range of cardinality $k$, a repeat occurs within $k$ queries and $j<k$. Had $\varphi_n^p(n)=j$, the source of the last query would eventually be joined to $L_j$, violating the diagonal property. The procedure uses no bound on the number of queries in advance.
+\end{proof}
+Together the lemmas prove the claimed three exact degrees on inputs with a supplied infinite transversal. At the empty oracle the same computable $E_p$ realizes the three \emph{Medvedev} mass problems: the conversions are uniform in solutions of that fixed instance in both directions. In particular the degrees computing a finite-range diagonal for this one relation are exactly the PA degrees. Indeed a bounded DNC function computes a binary DNC function by Jockusch's theorem, with the bound used nonuniformly, and a binary DNC solution suffices in the other direction. It follows that the Turing degrees computing a finite-range diagonal for every nontrivial ceer are also exactly the PA degrees. For the upper bound on an individual computable $E$ one may fix two inequivalent numbers and use Lemma~\ref{upper}.
+
+\section{The strict hierarchy when the labels are unknown}
+\begin{lemma}\label{nonuniform}
+Fix a computable enumeration of a nontrivial $E$. For every fixed $r\ge2$ a single functional, which may depend on $E$ and $r$, computes an $E$-diagonal with at most $r$ labels from any empty-oracle $r$-valued DNC function.
+\end{lemma}
+\begin{proof}
+If $E$ has at least $r$ classes, hard-code $r$ inequivalent representatives and apply Lemma~\ref{upper}, compiling the computable enumeration into ordinary program indices. Otherwise fix a finite complete list of inequivalent representatives. Wait for $x$ to be enumerated as equivalent to one of them and respond with a representative of another class. Two chosen representatives suffice as possible outputs. These choices are made for one fixed computable instance and assert no uniform classification of inputs.
+\end{proof}
+
+If $\D_k\leW D_{\le k+1}$, apply the reduction to the empty oracle. Its preprocessor gives a fixed computable relation. Using Lemma~\ref{nonuniform} with $r=k+1$ before its postprocessor would convert every $(k+1)$-valued DNC function into a $k$-valued one uniformly, contrary to Jockusch. The same argument works if the purported oracle is $D_{\fin}$, since the $r$-label answers are valid finite-range answers. Lemma~\ref{universal} reduces $\D_k$ to $D_{\le k}$. Together with the identity maps that loosen the range requirements this proves the two finite-bound strict comparisons in Theorem~\ref{main}(1).
+
+It remains to separate finite range from arbitrary range. Suppose that $\D_{\fin}\leW D$. At the empty input oracle fix the resulting computable $E$ and postprocessor $\Phi$. The space
+\[
+       \mathcal S_E=\prod_{x\in\N}\bigl(\N\setminus[x]_E\bigr)
+\]
+of all its diagonals is a nonempty closed subspace of Baire space and is a Baire space. The functional is total there and takes values in $\D_{\fin}(0^\omega)$. The closed subsets
+\[
+    F_m=\{f\in\mathcal S_E:\ \forall n\ \Phi(f)(n)<m\},
+               \qquad m\ge2,
+\]
+cover $\mathcal S_E$. By the Baire category theorem one $F_m$ contains a nonempty relative cylinder. Fix a legal initial string defining a subcylinder. Overwriting this finite prefix in any diagonal preserves the diagonal property, coordinate by coordinate, and places the result in $F_m$. Thus we would uniformly obtain an $m$-valued DNC function from any diagonal of this $E$. Apply Lemma~\ref{nonuniform} with $r=m+1$ to contradict Jockusch once more. Now $\D_{\fin}\leW D_{\fin}$ by Lemma~\ref{universal}, proving $D\ltW D_{\fin}$.
+
+\section{Paying for the representatives}
+The distinction between given representatives and their existence shows up as exactly one factor of discrete closed choice.
+
+\begin{lemma}\label{absorb}
+On any of the domains considered in Theorem~\ref{main}, $\choice_{\N}\times F\eqW F$ for each corresponding diagonal problem $F$. The construction preserves the number of equivalence classes and never enlarges the cardinality of the output range.
+\end{lemma}
+\begin{proof}
+First turn closed choice on $\N$ into choice from a negatively presented singleton. Track the least number not yet excluded, starting at stage zero and using a finite amount of input at each stage. It eventually equals the least surviving number. Keep the change stages, eliminating each previous one whenever a later change appears, and enumerate all non-change stages as excluded. The only surviving stage $a$ lets us replay the enumeration and recover a valid choice.
+
+For a relation $E$ use a base point $*$ and columns $(n,x)$, all coded as natural numbers. In each column enumerate $E$, and join $(n,0)$ to $*$ for each $n$. Once $n$ is excluded from the singleton, join its entire column to $*$. Take the enumerable equivalence closure. The surviving column $a$ retains exactly the quotient of $E$. Every diagonal $f$ of the new relation labels $*$ by some $(a,y)$ outside the base class, revealing $a$. Send $(a,x)$ to $x$ and all other points to $0$ by a projection $\pi_a$. Equivalence of two points agrees exactly with $E$-equivalence of their projections. Thus $x\mapsto\pi_a(f(a,x))$ is the required diagonal and has no more labels than $f$. The reverse reduction appends an instance of closed choice with a known answer.
+\end{proof}
+
+On the domain with at least $k$ classes, the codes of pairwise inequivalent $k$-tuples form a nonempty co-c.e. subset of $\N$ relative to the enumeration. A single call to $\choice_{\N}$ gives a valid tuple. To perform this choice \emph{in parallel} with $\D_k$, prepare one relative DNC instance with slots for all candidate tuples. For every tuple $a$ and input $x$ compile an index $e(a,x)$ which waits for $x\,E\,a_j$ and returns the first enumerated such $j<k$. Its behavior on bad tuples is harmless. Given a surviving tuple and a single DNC solution $h$, return $a_{h(e(a,x))}$. The lower bound follows from Lemmas~\ref{universal} and~\ref{absorb}, since the hard relation has infinitely many classes and the column construction preserves that fact. This proves Theorem~\ref{main}(2).
+
+When the number of classes is known to be $m<\infty$, the same closed choice of an inequivalent $m$-tuple supplies a complete transversal. Searching the enumeration for the class of each $x$ terminates, giving the two-label algorithm of Lemma~\ref{nonuniform}. Conversely apply Lemma~\ref{absorb} to a computable $m$-class instance. This proves part (3).
+
+\section{The first-order part and the unrestricted lower bound}
+We spell out the first-order bound, since it shows why extracting a single integer conceals the range hierarchy. Let a problem with natural-number answers reduce to $D_{\le2}$. For an input fix the computed enumeration $E$ and the postprocessor $H$. A triple $(a,b,j)$ is suitable if $a,b$ are inequivalent and some legal $\{a,b\}$-valued diagonal produces the answer $j$ under $H$. Suitable triples form a nonempty co-c.e. set. To see this, reject $a\,E\,b$ on sight. In Cantor space code candidate diagonals by bits choosing $a$ or $b$. Enumerate the open set witnessing either illegality at some coordinate or a halting output of $H$ different from $j$. The whole compact space is covered exactly when the triple must be rejected, as $H$ halts on every legal name. A finite subcover witnesses coverage. Selecting a surviving triple by $\choice_{\N}$ gives a valid answer. Lemma~\ref{absorb} gives the converse already for $D$, so the first-order parts of all three problems agree.
+
+For the unrestricted lower bound combine the unbounded part of Lemma~\ref{universal} with Lemma~\ref{absorb}. For strictness we use the result attributed to Ng in the 2025 workshop record \cite[Problem~25(i)(b)]{tianyuan}: some Martin-Löf random $R$ computes no diagonal for a particular computable nontrivial ceer. Every Martin-Löf random computes an unrestricted DNC function \cite{bhk}. If $D\leW\choice_{\N}\times\D_{\N}$, use the computable input of that ceer. Fix any surviving natural-number answer as a constant. The preprocessed DNC oracle is computable; its programs can be translated into ordinary program indices, so $R$ computes a valid solution of that DNC instance. The postprocessor would yield the excluded diagonal. This proves part (4).
+
+\section{Fixed finite bounds in reverse mathematics}
+The uniform hierarchy has a single reverse-mathematical strength when the numerical bound is fixed in advance.
+\begin{theorem}
+For each fixed standard $k\ge2$, over $\mathrm{RCA}_0$ the following principle is equivalent to $\WKL$: every nontrivial $\Sigma^0_1$ equivalence relation, with set parameters allowed, has a diagonal taking at most $k$ distinct values. The equivalence still holds if the principle is restricted to relations admitting a specified infinite transversal.
+\end{theorem}
+\begin{proof}
+Under $\WKL$, fix two inequivalent representatives. The tree of binary assignments, requiring validity only against equivalences announced so far on the initial segment, is infinite: no number is equivalent to both representatives, and each finite stage leaves at least one choice per coordinate. Any path gives a two-label diagonal. Conversely, with an arbitrary set parameter $p$ build the relation of Lemma~\ref{universal}. Finite paths in its generating graph are $\Sigma^0_1$ witnesses. The distinct sink property follows by induction along a finite undirected path: two vertices joined by such a path have forward orbits with a common point, using at most the path length steps from either end (induct by extending the path one edge). Two distinct sinks therefore remain inequivalent. The bounded-list algorithm terminates in at most $k$ queries and gives a $k$-valued DNC relative to $p$. All these finite constructions are available in $\mathrm{RCA}_0$. For each fixed standard $k$ the principle asserting such a DNC for all parameters implies $\WKL$ over $\mathrm{RCA}_0$, as explained by Dorais, Hirst and Shafer \cite{dhs}. The assumption that $k$ is fixed is part of this statement.
+\end{proof}
+
+Thus every prescribed finite bound gives weak König's lemma over the base theory, whereas a single uniform algorithm distinguishes every adjacent pair of bounds.
+
+\paragraph{Acknowledgement.} Astra assisted with the functional-graph construction, the category argument for finite range, and preparation and checking of the manuscript.
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1bp}\setlength{\parskip}{0pt}
+\bibitem{tianyuan} G. Barmpalias et al., \emph{Open problems in computability theory and descriptive set theory}, Tianyuan Workshop (2025), Problem~25 (N. Bazhenov), \href{https://arxiv.org/pdf/2507.03972#page=8}{arXiv:2507.03972, pp.~8--9}.
+\bibitem{bbkm} S. A. Badaev, N. A. Bazhenov, B. S. Kalmurzayev and M. Mustafa, \emph{On diagonal functions for equivalence relations}, Arch. Math. Logic \textbf{63} (2024), 259--278, \href{https://doi.org/10.1007/s00153-023-00896-0}{doi:10.1007/s00153-023-00896-0}.
+\bibitem{jockusch} C. G. Jockusch, Jr., \emph{Degrees of functions with no fixed points}, in Logic, Methodology and Philosophy of Science VIII (1989), 191--201, \href{https://doi.org/10.1016/S0049-237X(08)70045-4}{doi:10.1016/S0049-237X(08)70045-4}.
+\bibitem{bhk} V. Brattka, M. Hendtlass and A. P. Kreuzer, \emph{On the uniform computational content of computability theory}, \href{https://arxiv.org/abs/1501.00433}{arXiv:1501.00433}.
+\bibitem{dhs} F. G. Dorais, J. L. Hirst and P. Shafer, \emph{Comparing the strength of diagonally nonrecursive functions in the absence of $\Sigma^0_2$ induction}, J. Symbolic Logic \textbf{80} (2015), 1211--1235, \href{https://arxiv.org/abs/1401.3823}{arXiv:1401.3823}.
+\end{thebibliography}
+\end{document}
