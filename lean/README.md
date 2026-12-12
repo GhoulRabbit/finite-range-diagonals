@@ -26,6 +26,7 @@ Two observations are used throughout. View describes events seen by time n on th
 | Comparison theorem | [DiagSpec.lean](DiagSpec.lean) | `Cap.grant`, `Cap.relax`, `Cap.cut`, `Cap.finite_of_ne`, `Spec.two`, `Spec.cut`, `Spec.shorter` |
 | Comparison theorem | [DiagLower.lean](DiagLower.lean) | `Spec.fixed_test`, `Spec.finite_test`, `Spec.range_test`, `Spec.floor_test`, `Spec.necessity` |
 | Comparison theorem | [DiagMain.lean](DiagMain.lean) | `Spec.direct`, `Spec.promote`, `Spec.sufficiency`, `Spec.classification` |
+| Integer comparisons | [DiagExamples.lean](DiagExamples.lean) | `Spec.rect_iff`, `Spec.ordered_pair`, `Spec.crossed_pair` |
 | Products and delayed attachments | [DiagPanels.lean](DiagPanels.lean) | `Power.panel_row`, `Power.no_hole`, `Power.legal`, `Power.same`, `Power.inside`, `Power.near`, `Power.spoil` |
 | Products and delayed attachments | [DiagSync.lean](DiagSync.lean) | `Power.synchronize`, `Power.large_sync`, `Power.small_sync`, `Power.boards` |
 | Products and delayed attachments | [DiagChambers.lean](DiagChambers.lean) | `Power.patch`, `Power.loses`, `Power.holds`, `Power.start` |
@@ -50,5 +51,5 @@ lake build
 lake env python verify.py
 ```
 
-The final command rebuilds every local module in a fresh object directory with warnings as errors, records SHA-256 hashes and checks the axioms reported for 160 declarations. The [record](verification.txt) allows only propositional extensionality, classical choice and quotient soundness. Neither a prebuilt project object nor an additional mathematical axiom is needed.
+The final command rebuilds every local module in a fresh object directory with warnings as errors, records SHA-256 hashes and checks the axioms reported for 163 declarations. The [record](verification.txt) allows only propositional extensionality, classical choice and quotient soundness. Neither a prebuilt project object nor an additional mathematical axiom is needed.
 

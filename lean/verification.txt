@@ -62,6 +62,10 @@ DiagEdges.lean  SHA-256 217401f605c34a012aa769343d0b99034568a843d7582102da27acea
   Diag.components_open [Quot.sound, propext]
   Diag.reach_edge []
   Diag.sinks []
+DiagExamples.lean  SHA-256 a8cd8137fd7a2367d3f68b5a6e78a3f22ab6b90d0cfa332b99406d17a57dc466
+  Diag.Spec.rect_iff [Classical.choice, Quot.sound, propext]
+  Diag.Spec.ordered_pair [Classical.choice, Quot.sound, propext]
+  Diag.Spec.crossed_pair [Classical.choice, Quot.sound, propext]
 DiagFloors.lean  SHA-256 e374a36280976ef0ba1834bdd513c2fc0086b69b3ede1b70ff023d98148f1473
   Diag.Wide.choose [Classical.choice, Quot.sound, propext]
   Diag.Wide.lost [Classical.choice, Quot.sound, propext]
@@ -194,5 +198,5 @@ DiagVote.lean  SHA-256 0c8355eb7d047a4bc11729fbe3f0373a2cab844942cae283e9f5d526b
   Diag.Batch.Tree.votes [Classical.choice, Quot.sound, propext]
   Diag.Batch.Tree.eliminate [Classical.choice, Quot.sound, propext]
 
-30 local modules passed.
+31 local modules passed.
 Exit status 0.
