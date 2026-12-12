@@ -1,8 +1,17 @@
 # Finite-range diagonals of enumerable equivalence relations
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 6 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2 · 2026-12-12 · [Version 1, 2026-12-06](https://github.com/GhoulRabbit/finite-range-diagonals/tree/e9456dfb3953ab4a5f3561af7cd56086179e015a)
 
-[Paper page and citation](https://ghoulrabbit.github.io/finite-range-diagonals/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex)
+[Paper page and citation](https://ghoulrabbit.github.io/finite-range-diagonals/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex) · [Lean proofs](lean/) · [Verification record](lean/verification.txt)
+
+## Version 2
+
+Version 2 classifies all comparisons between a lower bound on the class count and a restriction on the output range. Write D(m,r) for a floor m and a cap r, ordered 2, 3, ..., finite, unrestricted. Set c(r) = r for an integer cap and infinity otherwise. Then D(m,r) reduces to D(n,s) exactly if r ≥ s and min(m,c(r)) ≥ min(n,c(s)). At a finite minimum m, the finite powers collapse exactly for a fixed cap at most m. Otherwise every additional instance costs another parallel oracle call. On one fixed universal ceer a k-label diagonal yields a k-valued DNC function in exactly k + 1 rounds in the worst case, even with unbounded finite batch sizes.
+
+[DiagMain.lean](lean/DiagMain.lean) proves the one-call classification for continuous positive families. [DiagPowers.lean](lean/DiagPowers.lean) proves the lower bound for compressing finitely many two-count tests. [DiagPrograms.lean](lean/DiagPrograms.lean) eliminates query trees with enumerable certificates. [DiagSpeculation.lean](lean/DiagSpeculation.lean) proves eventual determination by a single batch. The paper treats the passage to Weihrauch names, the additional avoidance factors, the variable-size batch comparison, and the reverse mathematics. The unrestricted part of Tianyuan Problem 25 remains only partially characterized.
+
+第 2 版研究的是给出等价类数的下界和输出值个数的限制后，两个对角函数问题何时可以互相归约。记 D(m,r) 的类数下界为 m，值域限制从小到大依次为 2、3、…、有限、任意，后两种的 c 值为无穷，其余 c(r)=r。恰在 r≥s 且 min(m,c(r))≥min(n,c(s)) 时，D(m,r) 可归约到 D(n,s)。若只保证至少有 m 个等价类，且 m 有限，固定输出上限不超过 m 时任意有限多个实例可合成一个。其余情形下每多一个并行实例，难度都严格增加。即使每个输入只有 m 或 m+1 个类也有这一障碍。对一条固定的可计算枚举等价关系，最坏情形恰需 k+1 轮查询才能把最多使用 k 个数的对角函数转成 k 值对角非可计算函数。Lean 从空目录重编 30 个模块，核对 160 处声明的公理依赖。
+
 
 ## What is the Weihrauch degree of finding a fixed-point-free diagonal function for a computably enumerable equivalence relation? Does bounding the number of output labels change it?
 
@@ -16,4 +25,4 @@ For Bazhenov’s Tianyuan Problem 25, an unrestricted diagonal is strictly easie
 
 **Subject areas** · Computability theory · Weihrauch degrees · Tianyuan Problem 25 · Computably enumerable equivalence relations · Diagonal functions · Reverse mathematics
 
-**Citation** · Zirun Nie, *Finite-range diagonals of enumerable equivalence relations*, preprint, 2026. [Paper page](https://ghoulrabbit.github.io/finite-range-diagonals/) · [Citation file](CITATION.cff).
+**Citation** · Zirun Nie, *Finite-range diagonals of enumerable equivalence relations*, preprint, version 2, 2026. [Paper page](https://ghoulrabbit.github.io/finite-range-diagonals/) · [Citation file](CITATION.cff).

@@ -13,107 +13,344 @@
 \newcommand{\eqW}{\equiv_{\mathrm W}}\newcommand{\ltW}{<_{\mathrm W}}
 \newcommand{\fin}{\mathrm{fin}}\newcommand{\dom}{\operatorname{dom}}
 \hypersetup{pdftitle={Finite-range diagonals of enumerable equivalence relations},pdfauthor={Zirun Nie},pdflang={en}}
+\newcommand{\leC}{\le_{\mathrm W}^{\mathrm c}}
+\newcommand{\ACC}{\mathrm{ACC}_{\N}}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Finite-range diagonals of enumerable equivalence relations\par}
-\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+{\fontsize{19bp}{23bp}\selectfont\bfseries Finite-range diagonals\\of enumerable equivalence relations\par}
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}Version 2, 12 December 2026\quad (first posted 6 December 2026)
 \end{center}
-\noindent\textbf{Abstract.} Every nontrivial equivalence relation admits a function taking just two values and sending each number outside its class. For a relation presented by positive information, the number of permitted outputs changes the uniform difficulty. We prove a strict Weihrauch hierarchy from arbitrary range through finite range without a supplied bound and then through each fixed bound. On relations with at least $k$ classes, the $k$-value problem is exactly discrete closed choice times $k$-valued diagonally noncomputable choice. For a fixed known finite number of classes the degree collapses to discrete closed choice. A single computable relation with a computable infinite transversal realizes all the corresponding diagonal mass problems. For each fixed finite bound the existence principle is equivalent to weak König's lemma over $\mathrm{RCA}_0$. These results address bounded-range versions of Bazhenov's Tianyuan Problem~25 and give bounds for the unrestricted problem.
+\noindent\textbf{Abstract.}
+A diagonal of an equivalence relation sends every input outside its own class. We classify the Weihrauch reductions between all such problems with a lower bound on the number of classes and an upper bound on the number of output labels. The classification includes infinitely many classes, an unspecified finite range, and unrestricted answers. The same two inequalities characterize reducibility to a finite batch, even for continuous reductions. For a finite class lower bound, finite powers either collapse at the first instance or increase strictly at every step. The latter conclusion holds already when the hard instances have just two possible class counts. On one computably enumerable relation with a computable infinite transversal, converting a diagonal with at most $k$ labels to a $k$-valued diagonally noncomputable function takes exactly $k+1$ rounds in the worst case, even with arbitrarily large finite batches. One algorithm attains this bound and uses one round eventually on each fixed diagonal.
 
-\smallskip\noindent\textit{Keywords.} Computably enumerable equivalence relations, diagonal functions, Weihrauch reducibility, PA degrees, reverse mathematics.
+\smallskip\noindent\textit{Keywords.} Computably enumerable equivalence relations, Weihrauch degrees, finite products, diagonal noncomputability, oracle queries.
 
-\section{Two output values suffice, but finding them has a cost}
-Suppose pairs of equivalent natural numbers are being announced, and the resulting relation $E$ has at least two classes. A diagonal for $E$ is a total $f$ such that $\neg(x\,E\,f(x))$ for every $x$. Pick $a,b$ in different classes. Sending each member of $[a]_E$ to $b$ and all other numbers to $a$ gives a diagonal with two output values. To turn this observation into an algorithm one has to obtain suitable representatives and make each assignment from a stream that announces equivalences. Even an oracle that returns an arbitrary three-valued diagonal falls short of producing a two-valued one uniformly.
+\section{The price of one more instance}
 
-At the 2025 Tianyuan workshop, Bazhenov asked for the degree-theoretic, reverse-mathematical and Weihrauch strength of finding diagonals of nontrivial computably enumerable equivalence relations, or ceers \cite[Problem 25]{tianyuan}. Badaev, Bazhenov, Kalmurzayev and Mustafa \cite{bbkm} had bounded the Turing degrees solving every computable instance between the PA and DNC degrees. We study what happens when the range of the answer is finite. The restriction concerns the number of actual labels $f(x)\in\N$. The labels themselves can be arbitrarily large.
+Given two inequivalent numbers $a,b$, one can send every member of $[a]_E$ to $b$ and every other number to $a$. This gives a \emph{diagonal} of $E$, a total function $f$ satisfying $x\mathrel{\not E}f(x)$ for all $x$. Now imagine being shown equivalent pairs one at a time. Even with $a,b$ in hand, which output should one give a number $x$ that has yet to appear in either class? If there are exactly two classes, waiting settles the question. The possibility of a third class changes the problem. In fact, for unrestricted diagonals, a single oracle call does not suffice to handle \emph{two} such inputs, even when the oracle may be asked about an arbitrary nontrivial equivalence relation.
 
-An input name lists all true pairs of an equivalence relation on $\N=\{0,1,\ldots\}$, with pauses and repetitions allowed. All relations in the represented space are enumerable relative to their names. Outputs have the usual Baire-space representation by their successive values. Let $D$ denote the unrestricted problem, $D_{\fin}$ the problem requiring a finite range, and $D_{\le k}$ the problem requiring at most $k$ different values. A $D_{\fin}$ answer contains no bound or finite list of values. We use ordinary Weihrauch reducibility: a computable preprocessor converts an input to an oracle instance, and a computable postprocessor uses the original input and any oracle solution. A product asks for simultaneous solutions to two instances. We use $\choice_{\N}$ for selecting a point from a nonempty subset of $\N$ given by its complement enumeration.
+At the Tianyuan workshop, Bazhenov asked about Turing degrees, reverse mathematics and Weihrauch reducibility for diagonals of computably enumerable equivalence relations (ceers) \cite[Problem~25]{tianyuan}. Badaev, Bazhenov, Kalmurzayev and Mustafa studied the first of these questions \cite{bbkm}. We study the effects of two kinds of information on the uniform problem. We also measure the number of rounds needed for a reduction on a fixed ceer. For the original problem with unrestricted answers we obtain strict bounds and a strict hierarchy of finite powers. The Turing and reverse-mathematical characterizations for that case remain open here.
 
-\begin{theorem}\label{main}
-The following comparisons hold for every fixed $k\ge2$.
+\paragraph{Names and reductions.}
+An input lists the true pairs of an equivalence relation on $\N=\{0,1,\ldots\}$, allowing repetitions and pauses. All true pairs must eventually appear. The relation is c.e.\ relative to its name. An answer gives the successive values of $f$. In $P\leW Q$ a computable preprocessor takes each input of $P$ to one of $Q$. A computable postprocessor must solve the original instance from its input and \emph{any} valid answer to the new instance. We write $\leC$ for the continuous version. All negative results about these reductions below exclude even continuous procedures. Computability is essential for the separate round lower bound of Section~\ref{sec:rounds}.
+
+Write $P^d$ for $d$ simultaneous instances and $P^*$ for a finite list whose length is part of the input. A batch sent to $P^*$ can thus have input-dependent length. In $\widehat P$ the list has length $\omega$. The product $P\times Q$ asks for both answers in parallel. Write $\choice_{\N}$ for the choice of a number from a nonempty set presented by enumerating its complement.
+
+\paragraph{The two parameters.}
+The domain of $D_{m,r}$ consists of equivalence relations with at least $m$ classes, where $2\le m\le\infty$. The value $\infty$ promises infinitely many classes. No representatives come with this promise. Order the output restrictions by increasing permissiveness,
+\[
+   2<3<4<\cdots<\fin<\omega .
+\]
+An integer $k$ permits at most $k$ distinct numerical values of $f$. They may be arbitrarily large. The symbol $\fin$ permits any finite range, with no bound given or returned, and $\omega$ permits arbitrary range. Put
+\[
+  c(k)=k,\qquad c(\fin)=c(\omega)=\infty,\qquad
+  a(m,r)=\min\{m,c(r)\}.
+\]
+The original unrestricted problem is $D_{2,\omega}$.
+
+\begin{theorem}[Comparison]\label{main}
+For all parameters the following three conditions are equivalent.
+\begin{align*}
+ &D_{m,r}\leW D_{n,s},\\
+ &D_{m,r}\leC (D_{n,s})^*,\\
+ &r\ge s\quad\text{and}\quad a(m,r)\ge a(n,s).
+\end{align*}
+Hence the same criterion compares the two finite parallelizations. In particular, for every class promise $m$ and integer $k\ge 2$,
+\[
+  D_{m,\omega}\ltW D_{m,\fin}\ltW D_{m,k+1}\ltW D_{m,k}.
+\]
+\end{theorem}
+
+The first inequality on the parameters compares range requirements. The second compares the number of representatives that can usefully be demanded at the given range. For example $D_{3,5}$ and $D_{4,6}$ are incomparable. There is no further change along the class axis of $D_{m,5}$ once $m$ reaches five.
+
+\begin{theorem}[Finite products]\label{powers}
+Fix $m<\infty$ and write $P=D_{m,r}$. If $c(r)\le m$, then $P^*\eqW P$. If $c(r)>m$, then for every $d\ge1$,
+\[
+      P^d\ltW P^d\times A_\omega\ \leW\ P^d\times A_r\ltW P^{d+1}.
+\]
+Here $A_\omega$ asks for a sequence avoiding one possible natural-number announcement in each of countably many rows. Its range variants $A_r$ are defined in Section~\ref{sec:graph}. In particular $P^d\ltW P^{d+1}$, and no fixed power suffices for $P^*$. Even $d+1$ unrestricted diagonals of relations having $m$ or $m+1$ classes cannot be obtained continuously from $d$ calls to $D_{m,m+1}$ in parallel.
+\end{theorem}
+
+The last assertion compares the easiest range requirement on the left with the most restrictive one covered by the strict case on the right. The sharp change at $m$ persists under this asymmetry. By contrast, all the countable parallelizations have the same degree, as shown in Section~\ref{sec:first}.
+
+\section{Representatives and a universal graph}\label{sec:graph}
+
+A row is either silent or announces one natural number at a finite stage. In $A_r$ the input is a sequence of rows, and a solution $h$ must avoid the announced number at every row. For integer $r$ use $h(x)<r$. For $\fin$ and $\omega$ use the corresponding range conventions above. Row states consist of silence or a pair (stage, value). The name through stage $t$ shows the events of time less than $t$ in the first $t$ rows. One row with arbitrary natural-number output is $\ACC$.
+
+These problems have the usual diagonal interpretation. Let $\D_r(p)$ require $h(i)\ne\varphi_i^p(i)$ whenever the latter is defined, with the same output convention as $A_r$. Then $A_r\eqW\D_r$. In one direction simulate the diagonal programs. In the other compile an index for each row reader that ignores its argument, with the input name as oracle. Reading the solution on this computable sequence of indices preserves finite range. For the fixed and unrestricted alphabets this is the parallelization of all-or-co-unique choice \cite[Theorem~5.2]{bhk}. Each $A_r$ absorbs any positive finite number of copies by interleaving the rows. The finite union of finite answer ranges is finite.
+
+\begin{lemma}[A universal instance]\label{universal}
+An infinite transversal supplied as part of the input reduces the diagonal problem with range restriction $r$ to $A_r$. Conversely, one construction, uniform in the array $p$, gives a relation $U_p$ with a computable infinite transversal from which every diagonal gives an $A_\omega$ answer. Every finite-range diagonal gives an $A_{\fin}$ answer by a single procedure which also works for all integer bounds.
+\end{lemma}
+\begin{proof}
+For a sequence $(a_i)$ of pairwise inequivalent labels, let row $x$ announce $i$ if $x\,E\,a_i$ is seen. At most one such index exists. Set $f(x)=a_{h(x)}$. For a fixed bound $k$ only the first $k$ representatives are needed.
+
+Conversely, make every even number a sink. On the odd numbers use disjoint computable injections for vertices $b(n)$ and $t(L,n)$, where $L$ is any finite list of natural numbers, including the empty list. When row $n$ announces $i$, put in the arrows
+\[
+       b(n)\longrightarrow i,\qquad
+       t(L,n)\longrightarrow L_i\quad(i<|L|),
+\]
+using zero-based indexing. Dovetail the insertions and enumerate the equivalence closure $U_p$. Every vertex has outdegree at most one. For a fixed sink, the property of eventually reaching that sink is constant across each edge. Distinct sinks are therefore in different components, including in the presence of cycles elsewhere in the graph.
+
+For unrestricted output, $h(n)=f(b(n))$ works. For finite output, start with $L$ empty. At each step query $y=f(t(L,n))$. If $y$ is absent from $L$, prepend it and continue. If $y=L_j$, return $j$. A previous occurrence is unique at the first repetition. A diagonal using $k$ different numbers gives a repeat within $k+1$ queries, with $j<k$. An announcement of $j$ would join the final queried vertex to its answer, contradicting diagonality. Each step can be carried out with just the current list. The bound is used only to prove termination.
+\end{proof}
+
+The two directions apply to the \emph{same} computable instance when the rows simulate ordinary diagonal computations. In particular they give Medvedev equivalences there. A list of unknown large labels has been converted to indices in the correct initial segment without first finding the whole range.
+
+\begin{lemma}[Closed choice in one evaluation]\label{absorb}
+Each $D_{m,r}$ absorbs a product with $\choice_{\N}$. The same holds if the domain is restricted to a prescribed nonempty set of possible class counts.
+\end{lemma}
+\begin{proof}
+First convert choice from a nonempty co-c.e.\ set into choice from a negatively presented singleton. Follow the least number still available at each finite stage. Declare stage zero a change stage, reject every non-change stage and reject a change stage as soon as a later change occurs. The last change stage $a$ survives. Replaying it gives a correct original answer.
+
+Use a base point $*$ and columns $(i,x)$ coded by the natural numbers. Copy the given relation $E$ within every column, identify each $(i,0)$ with $*$, and collapse column $i$ to $*$ when $i$ is rejected. Enumerate the equivalence closure. For the surviving index $a$, let $\pi_a(a,x)=x$ and send all other points to $0$. The new relation is exactly the pullback of $E$ along $\pi_a$. Indeed all generators respect that pullback, and every point is connected to its representative in column $a$.
+
+A diagonal $f$ must send $*$ to an element $(a,y)$ of the surviving column. We have recovered $a$ and can return $x\mapsto\pi_a(f(a,x))$ as a diagonal of $E$. The quotient is unchanged and the range cardinality has not increased. The reverse reduction uses a trivial additional choice instance.
+\end{proof}
+
+\begin{proposition}\label{price}
+For every $m,r$ and integer $k\ge2$,
+\[
+  \choice_{\N}\times A_r\leW D_{m,r},\qquad
+  k\le a(m,r)\ \Longrightarrow\ D_{m,r}\leW\choice_{\N}\times A_k.
+\]
+Consequently $D_{m,k}\eqW\choice_{\N}\times A_k$ whenever $m\ge k$. If the exact finite class count is supplied, all range requirements have degree $\choice_{\N}$.
+\end{proposition}
+\begin{proof}
+The first reduction follows from Lemmas~\ref{universal} and~\ref{absorb}. For the second use closed choice to find a tuple of $k$ pairwise inequivalent numbers. Codes of bad tuples can be enumerated by waiting for one positive pair. In parallel, prepare an avoidance array with a row for every tuple $a$ and input $x$. Announce the first $j<k$ seen with $x\,E\,a_j$, breaking ties by position. On a bad tuple the first announcement still defines a legal row. On a good tuple $a$ the value $a_{h(a,x)}$ is a diagonal answer. This use of all possible tuples removes any need for a second, dependent call.
+
+For a known finite count, choose a complete tuple in the same way. Wait for each $x$ to meet its representative, then return one of two fixed representatives different from that one. The converse uses Lemma~\ref{absorb} on a computable relation of the required size.
+\end{proof}
+
+We now have the positive half of Theorem~\ref{main}. If $m\ge n$, use the original relation and relax the answer requirement. If $m<n$ and both inequalities of the theorem hold, then $s$ is an integer at most $m$. Proposition~\ref{price} puts the problem on the right at $\choice_{\N}\times A_s$ and gives the reduction.
+
+\section{The obstruction from the range}\label{sec:range}
+
+We first prove two separations that are uniform in the oracle class promise. The proof permits a finite, input-dependent number of simultaneous calls. The common-reply argument for a finite alphabet is related to the separation of diagonal noncomputability problems in \cite[Section~5]{bhk}. Here neither the size of the quotient nor a set of labels for the oracle answers is given.
+
+\begin{theorem}\label{cap}
+For each $k\ge2$,
+\[
+  A_k\nleq_{\mathrm W}^{\mathrm c} (D_{2,k+1})^*,\qquad
+  A_{\fin}\nleq_{\mathrm W}^{\mathrm c} (D_{2,\omega})^*.
+\]
+\end{theorem}
+\begin{proof}
+Suppose we have such a reduction. Use the array of delayed announcements $p$ as input. Its ordinary topology is the topology of finite observations described in Section~\ref{sec:graph}. Also consider the finer product topology in which each \emph{whole} row state is discrete, including the silent state. A basic open set for this topology, called a cylinder below, fixes finitely many whole rows. This finer space is Polish. Ordinary positive information remains open. In particular the number $d$ of oracle instances can be made constant on a nonempty cylinder. Write $E^1_p,\ldots,E^d_p$ for the oracle relations and $H(p,g)$ for the postprocessed sequence from the tuple of answers $g$.
+
+\paragraph{A uniform alphabet on a cylinder.}
+In the first case the output already lies in $[0,k)^{\N}$. Take all initial answer strings $\sigma_i$ empty. In the second case we obtain an integer $k\ge2$ and fixed finite initial strings as follows.
+
+Remove from the cylinder the boundaries of the open sets $u\,E^i_p\,v$, for all $u,v,i$. The remaining dense $G_\delta$ set $G$ is Polish, and each individual membership question is locally settled there in the finer topology. The space of pairs $(p,g)$ with $p\in G$ and all $g_i$ legal unrestricted diagonals is closed in $G\times(\N^{\N})^d$, since any violation has a positive witness. It is covered by the relatively closed sets on which every output of $H$ is below $k$, as $k$ varies. Continuity on legal pairs suffices for closedness. Baire's theorem gives a nonempty relative open set with a common bound. Take a cylinder of inputs and initial answer strings $\sigma_i$ witnessing this. Shrink about one legal pair so that the finitely many negative facts needed for the strings hold throughout the input cylinder. This last step uses the removal of the boundaries. The diagonal requirement is coordinatewise, so each such string extends. In the first case use the same set $G$ of regular inputs without the boundedness argument.
+
+Thus for $p\in G$ in the current cylinder, and for all legal replies extending the strings, $H(p,g)$ is bounded by $k$. For the first case the replies must themselves use at most $k+1$ labels. For the second we may freely restrict each tail after $\sigma_i$ to a small alphabet.
+
+\paragraph{Which components require synchronization?}
+Process the finitely many relations one at a time. Choose the largest $\ell\le k+1$ attained as a number of inequivalent representatives for the current component on some regular input of the current cylinder. We have $\ell\ge2$. Fix such a tuple and shrink about that regular input until it stays inequivalent throughout the cylinder. If $\ell<k+1$, the tuple is complete on all remaining regular inputs by maximality. Mark the other components as large. Subsequent shrinking preserves all these properties.
+
+Choose a row $x$ outside the fixed input coordinates. There is a regular $p$ in the cylinder with row $x$ silent, by density in the finer topology. For each $j<k$ choose regular $p_{t,j}$ in the cylinder with $j$ announced on row $x$ at a time at least $t$, agreeing with $p$ on the first $t$ whole rows other than $x$. These choices impose just finitely many states. The $p_{t,j}$ converge to $p$ in the ordinary topology, uniformly over $j<k$.
+
+For a component with a complete tuple, use the given initial string and thereafter find the class of each argument by positive search in this tuple and take a cyclically different representative. Each fixed coordinate of these answers eventually agrees with the corresponding answer at $p$, since its positive class membership at $p$ persists. In a large component, for each $t$ choose one common answer for \emph{all} $j<k$. Use the initial string and then the fixed $k+1$ representatives. At each argument, each of the $k$ relations forbids at most one representative. This leaves a common choice. The initial strings in the bounded-oracle case are empty, so the range restriction is respected.
+
+Pass to a subsequence of $t$ on which the common answers in all large components converge. This uses compactness of the product of the fixed finite alphabets. The resulting limit tuple $g$ is legal at $p$. Any violation of diagonality would persist by ordinary positive information and convergence of the replies. The bounded-oracle answers still use at most $k+1$ labels.
+
+Continuity of $H$ at $(p,g)$ forces the same value $H(p,g)(x)<k$ on every continuation for all sufficiently large stages of this subsequence. Choosing $j$ equal to that value contradicts avoidance.
+\end{proof}
+
+If $r<s$ and $r=k$ is an integer, then $D_{n,s}\leW D_{2,k+1}$ and $A_k\leW D_{m,k}$. The other way $r<s$ can occur is $(\fin,\omega)$, where the second separation applies. This proves the necessity of the range inequality in Theorem~\ref{main}.
+
+\section{The obstruction from the number of classes}\label{sec:floor}
+
+The simplest obstruction occurs when the number of classes has just two possibilities. Let $X_m$ ask for an unrestricted diagonal under the promise that the relation has $m$ or $m+1$ classes.
+
+\begin{theorem}\label{counts}
+For every finite $m\ge2$,
+\[
+   X_m\nleq_{\mathrm W}^{\mathrm c}\choice_{\N}\times A_{m+1}.
+\]
+Even on the domain of infinitely many classes,
+\[
+   D_{\infty,\omega}\nleq_{\mathrm W}^{\mathrm c}\choice_{\N}\times A_{\fin}.
+\]
+Both separations allow the avoidance instance to be prepared after seeing the closed-choice answer.
+\end{theorem}
+
+We first isolate the common argument. A natural-number advice procedure assigns to each input $p$ a nonempty set of possible numbers. For each number $a$, the set where $a$ is possible is relatively closed. On that set, the announcements to be avoided depend continuously on $p$ and $a$. Correctness and continuity of the postprocessor are required on all valid pairs of advice and avoiding answers.
+
+\begin{lemma}\label{fan}
+Fix an input $p$, an argument $x$, and $l$ sequences of inputs $p_{t,j}$ converging to $p$, $j<l$. Suppose the same advice $a$ works at $p$ and all $p_{t,j}$. Suppose also that every $y$ is equivalent to $x$ in some fixed branch $j$ for every $t$. If the avoidance oracle allows every avoiding sequence with values below $l+1$, this procedure fails.
+\end{lemma}
+\begin{proof}
+For a fixed $t$, each row sees at most $l$ forbidden values across the $l$ branches. Pick a common answer $h_t$ in $[0,l]^{\N}$. A convergent subsequence has a legal limit at $p$ by the positive nature of announcements. At argument $x$ the postprocessor is then eventually constant simultaneously along the $l$ branches. The chosen $y$ is spoiled by one of them.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{counts}, finite counts]
+Use $m$ roots $0,\dots,m-1$. Every other vertex chooses a pair $(t,j)$, $j<m$, and is attached to root $j$ at stage $t$. Enumerate the equivalence closure. With every vertex assigned, the tables form a product of countably many discrete spaces and are a Baire space. The map to positive names is continuous, using a fixed schedule that inspects only finitely many vertices at each stage. The closed sets on which a given advice number is possible cover this space. Some $a$ therefore works on a cylinder determined by finitely many assignments.
+
+Fix all the other assignments and leave one fresh non-root $x$ silent. This gives a valid input $p$ with $m+1$ classes. Attaching $x$ to $j$ at stage $t$ gives a full table in the cylinder. Closedness keeps $a$ possible at the silent limit. Each $y\ne x$ lies in one of the $m$ root classes and $x$ is equivalent to itself. Lemma~\ref{fan} applies with $l=m$.
+\end{proof}
+
+In particular even a choice between two adjacent class counts changes the degree from the exact-count problem. This obstruction is uniform. On every individual computably enumerable instance of $X_m$ there is a computable diagonal, using a hard-coded complete list of representatives.
+
+\begin{proof}[Proof of Theorem~\ref{counts}, infinitely many classes]
+Now allow a vertex to remain silent or announce one arrow to an arbitrary vertex at a finite time. Require infinitely many silent vertices. They are sinks in a functional graph, hence pairwise inequivalent. Call these names admissible. A cylinder fixes the complete states of a finite initial segment, including permanently silent states. A positive name of the equivalence closure varies continuously in ordinary observations.
+
+We claim that for any $a$, every cylinder has a smaller one on which $a$ is impossible at all admissible names. If $a$ fails anywhere, this follows by openness of its failure. Otherwise let the fixed prefix have length $n$ and take $x=n+2$. Keep this prefix and leave all remaining vertices silent at the limit. For branch $j<x$ and time $t$, add at time $t$ the arrows
+\[
+      x\longrightarrow j,\qquad
+      y\longrightarrow x\quad(y>x,\ y\bmod 2=j).
+\]
+Here the time is part of the row state. The positive name still inspects only finitely many rows at any stage. Every branch leaves infinitely many sinks. Every $y<x$ is caught on branch $y$, every $y>x$ on the branch of its parity, and $x$ is caught everywhere. All names converge in ordinary observations to the silent extension. The common alphabet now has size $x+1$, allowed by $A_{\fin}$. Lemma~\ref{fan} gives a contradiction.
+
+Starting with the empty prefix, use the claim successively for $a=0,1,\ldots$, making one more silent vertex permanent after each step. The union is admissible and has no possible advice number. This proves the second separation.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Assume $r\ge s$ and $a(m,r)<a(n,s)$. Then $m$ is finite, $n\ge m+1$ and $c(s)\ge m+1$. An oracle call to $D_{n,s}$ can be simulated by $\choice_{\N}\times A_{m+1}$ by Proposition~\ref{price}. The latter absorbs finite batches by coding finite tuples of advice numbers and interleaving the arrays. Restricting the source to the two possible counts and dropping its output bound would yield the first prohibited reduction in Theorem~\ref{counts}. Conversely, a one-call reduction can be applied componentwise to any finite list.
+\end{proof}
+
+\begin{corollary}\label{bracket}
+For finite $k\ge2$ we have
+\begin{align*}
+ D_{m,r}\leW\choice_{\N}\times A_k &\quad\Longleftrightarrow\quad k\le a(m,r),\\
+ \choice_{\N}\times A_k\leW D_{m,r} &\quad\Longleftrightarrow\quad k\ge r .
+\end{align*}
+Also $\choice_{\N}\times A_\omega\ltW D_{\infty,\omega}$ and
+$\choice_{\N}\times A_{\fin}\ltW D_{\infty,\fin}$. The degree $\choice_{\N}\times A_{\fin}$ is incomparable with every $D_{m,\omega}$.
+\end{corollary}
+\begin{proof}
+For the two equivalences substitute $D_{k,k}$ for the product in Theorem~\ref{main}. For the remaining comparisons use Proposition~\ref{price}, $A_\omega\leW A_{\fin}$, and both Theorems~\ref{cap} and~\ref{counts}. In particular an $A_{\fin}$ answer cannot be obtained from a finite batch of unrestricted diagonal problems, while the infinite-class diagonal problem already escapes closed advice followed by $A_{\fin}$.
+\end{proof}
+
+\section{Strict finite powers}\label{sec:powers}
+
+We prove the strict case of Theorem~\ref{powers} in the following stronger form. For $m\ge2$ finite and $d\ge 1$,
+\begin{equation}\label{eq:strict}
+       X_m^d\times A_\omega\nleq_{\mathrm W}^{\mathrm c} (D_{m,m+1})^d,
+   \qquad X_m^{d+1}\nleq_{\mathrm W}^{\mathrm c} (D_{m,m+1})^d\times A_{m+1}.
+\end{equation}
+The two claims use the same counting argument. Write the inputs of $X_m$ as independent tables of assignments to $m$ roots, with at most one silence outside the roots in each table, as in the first proof of Theorem~\ref{counts}. In a table with a silence, that vertex forms a new singleton class.
+
+\paragraph{Stable tuples.}
+Suppose there are $d$ oracle relations and $b$ tables, with $b=d$ or $d+1$. In the former case also include the independent avoidance array with the finer topology of whole row states from Section~\ref{sec:range}. Fix the positions of all silences currently imposed and consider tables in which the other assignments are total. This is a Baire space, as is every nonempty cylinder in it. For an oracle component, a given tuple of pairwise inequivalent numbers persists on a relatively closed set of these parameters. There are only countably many tuples. Thus on some nonempty cylinder we can fix $m$ representatives in each component, simultaneously. A tuple secured throughout a cylinder remains inequivalent if we introduce a new silence outside its fixed assignments. Indeed, approximating such a silence by later and later attachments preserves the tuple in the limit.
+
+We will mark components for which $m+1$ representatives have been secured throughout the current cylinder. All tuples previously fixed are kept. Here is the step which accounts for the strictness.
+
+\begin{lemma}\label{jump}
+Choose an unused table and a fresh non-root position $x$ in it. Make that position silent. At every point of this new space of tables in the cylinder, at least one unmarked component has $m+1$ or more classes.
+\end{lemma}
+\begin{proof}
+Suppose instead that every unmarked component has exactly $m$ classes at some such limit point $p$. Consider the $m$ continuations at each $t$ that attach $x$ to $j<m$ at time $t$, keeping all other data fixed.
+
+For a marked component we have $m+1$ fixed representatives. As in Section~\ref{sec:range}, at each time $t$ choose a common diagonal for all continuations using these representatives. Pass to a common convergent subsequence over all marked components.
+
+For an unmarked component, the $m$ fixed representatives are complete at $p$. At each argument choose a representative different from the one covering that argument at $p$. On a continuation use that same answer if legal, and otherwise any legal one from the fixed tuple. Each fixed argument eventually accepts the original answer on \emph{all} branches, by persistence of the positive membership at $p$ and of distinctness of the tuple. Completeness is needed only at the limit. In particular the continuation itself can have more than $m$ classes.
+
+Every component now has replies converging to the same limit across branches. The limits are legal by positive continuity, and all use at most $m+1$ labels. The answer to the source table at $x$ must eventually be the same $y$ on all $m$ branches. One of the branches joins $x$ to $y$. This contradicts diagonality.
+\end{proof}
+
+The new space in the lemma is again a product of discrete assignment spaces. By the lemma it is covered by the countably many closed conditions specifying an unmarked component and an inequivalent $(m+1)$-tuple there. Baire's theorem yields a smaller cylinder where one such condition holds throughout. Mark that component. This procedure can be repeated on every unused table, each time consuming a new component. With $d+1$ tables, the additional $A_{m+1}$ oracle in the second assertion of \eqref{eq:strict} changes none of these steps. At every stage each of its rows has at most $m$ prohibitions across the $m$ continuations. Choose common answers from $[0,m]$ and take a subsequence converging in this fixed alphabet, just as for the marked components. This extra oracle is available from the beginning and never consumes a mark. The $d$ ordinary components cannot supply $d+1$ marks.
+
+For the first assertion we can start with a mark. Include the avoidance array when passing to the initial cylinder, so that all tuples persist when any unfixed row changes. Fix a row outside this cylinder's finite support and keep it silent. If at some such point all oracle components have exactly $m$ classes, take the limit replies from the unmarked case of Lemma~\ref{jump}. Let $y$ be the postprocessor's answer on the silent row. Announce $y$ there later and later. The tuples stay distinct, so there are legal replies converging to the original ones. Continuity forces output $y$, a contradiction. Thus one component has at least $m+1$ classes at every such point. By the same closed cover argument it can be marked on a smaller cylinder. The $d$ source tables would now require a further $d$ marks, proving \eqref{eq:strict}.
+
+\begin{proof}[Proof of Theorem~\ref{powers}]
+When $c(r)\le m$, use Proposition~\ref{price} and closure of the product under finite batches. Otherwise $X_m\leW P\leW D_{m,m+1}$ and $A_\omega\leW A_r\leW P$ by the universal graph. Also $A_r\leW A_{m+1}$. Equation~\eqref{eq:strict} gives the result.
+\end{proof}
+
+One avoidance row alone would be too weak for the extra factor. Its answer can be chosen by $\choice_{\N}$, which $P$ already absorbs. A fresh row after the cylinder has been chosen is essential.
+
+\section{The exact number of adaptive rounds}\label{sec:rounds}
+
+In this section the equivalence relation is fixed. To compute one output $h(n)$ from a diagonal $f$, an oracle procedure may query an arbitrary finite set $Q$ of values of $f$ in one round. Its next batch may depend on the preceding replies. We count every evaluation, including any initialization, in its round. There is no advice depending on $f$, and computation of an individual output starts with empty history.
+
+\begin{theorem}\label{rounds}
+Let $U$ be the computable positive presentation of the graph in Lemma~\ref{universal} for announcements $\varphi_n(n)$ when defined. For each $k\ge2$, the minimum worst-case number of adaptive rounds for computing a $k$-valued DNC function from all diagonals of $U$ with at most $k$ labels is $k+1$. The two assertions below specify the worst case and the pointwise behavior.
 \begin{enumerate}
-\item $D\ltW D_{\fin}\ltW D_{\le k+1}\ltW D_{\le k}$.
-\item Restricted to relations with at least $k$ classes, $D_{\le k}\eqW \choice_{\N}\times\D_k$. The same characterization holds on the infinite-class restriction. In particular $D_{\le2}\eqW\choice_{\N}\times\WKL$ on its entire domain.
-\item If the number $m\ge2$ of classes is fixed and known, each of $D,D_{\fin},D_{\le k}$ has degree $\choice_{\N}$ on that domain.
-\item The strongest natural-number-output problem reducible to any of these three problems on the original domain has degree $\choice_{\N}$. On the original domain $\choice_{\N}\times\D_{\N}\ltW D$.
+\item The lower bound holds for every fixed equivalence relation $E$ with a computable infinite transversal and every fixed finite DNC output alphabet of size at least two. For infinitely many $n$ some valid diagonal requires more than $k$ rounds at $n$.
+\item On $U$, a single algorithm works without knowing $k$. It uses at most $k+1$ rounds on the stated inputs. For each individual finite-range diagonal $f$ it uses one round for all sufficiently large $n$.
 \end{enumerate}
 \end{theorem}
-Here $\D_k(p)$ consists of all functions $h:\N\to\{0,\ldots,k-1\}$ for which $h(n)\ne\varphi_n^p(n)$ whenever the right side is defined, using an acceptable numbering of oracle programs. Write $\D_{\N}$ for unrestricted labels and $\D_{\fin}$ for natural-number-valued DNC functions with finite range and no supplied bound. We use the classical results $\D_2\eqW\WKL$ \cite[Corollary 5.3]{bhk} and Jockusch's strict uniform hierarchy \cite[Theorem 6]{jockusch}: even for the empty oracle there is no single functional turning every $(k+1)$-valued DNC function into a $k$-valued one. The same paper gives the nonuniform Turing equivalence of the corresponding degree classes. The constructions below relate those classical results to the unknown labels in a ceer diagonal. The exact Weihrauch degree of unrestricted $D$ remains open here.
 
-\section{A single family of relations for three range requirements}
-First supply with the input an infinite transversal, by which we mean a sequence $(a_i)_{i\in\N}$ of pairwise inequivalent numbers. In this setting the analogues of $D,D_{\fin},D_{\le k}$ have degrees exactly $\D_{\N},\D_{\fin},\D_k$, respectively. We prove all three claims at once.
+The procedures in the first part must be computable, but no computability of $E$ is used in its proof beyond the availability of the transversal. The bound concerns the number of labels in the input diagonal. In particular a larger fixed target alphabet does not save a round.
 
-\begin{lemma}\label{upper}
-Given an enumeration of $E$ and a transversal of length $k$ or $\N$, a matching DNC oracle produces a diagonal by relabelling its answers with the transversal.
-\end{lemma}
 \begin{proof}
-Provide the enumeration and transversal together as an oracle $p$. Uniformly in $x$, compile an index $e(x)$ which ignores its argument and waits for $x\,E\,a_i$ for some supplied index $i$, returning that $i$. There is at most one such index, and the infinite search is dovetailed. Set $f(x)=a_{h(e(x))}$. If the output were equivalent to $x$, the diagonal computation at $e(x)$ would return its forbidden value. For a fixed length use an oracle with range in $[0,k)$. For an infinite transversal, finite range of $h$ is preserved without knowing its size.
-\end{proof}
+We first show how to eliminate a procedure using at most $k$ rounds. Fix a computable transversal $(a_i)_{i\in\N}$ for $E$. On a given $n$ unfold its computation to depth $k$, leaving a stalled node whenever the simulation diverges or asks for an extra round. There is no test for detecting a divergent computation. The finite certificates below are enumerated by waiting only for positive events in simulations.
 
-\begin{lemma}\label{universal}
-Uniformly in $p$, a single $p$-c.e. equivalence relation $E_p$ with a specified computable infinite transversal has the following properties. Every diagonal computes a member of $\D_{\N}(p)$ by one fixed functional. Every finite-range diagonal computes a member of $\D_{\fin}(p)$ by another fixed functional, which also sends each diagonal with at most $k$ labels to a member of $\D_k(p)$ simultaneously for every $k$.
-\end{lemma}
-\begin{proof}
-Reserve all even numbers as sinks. In disjoint sets of odd numbers allocate one source $b(n)$ for each $n$, and another source $t(L,n)$ for every finite list $L$ of distinct labels and $n\in\N$. Use computable injective codings. When $\varphi_n^p(n)$ converges to $i$, draw an edge from $b(n)$ to $i$. From $t(L,n)$ draw an edge to $L_i$ if $i<|L|$. Enumerate the undirected equivalence closure of these edges. Each vertex has at most one outgoing edge, and distinct sinks lie in different components: the property of eventually reaching a designated sink is constant along each edge. The even numbers are the required transversal, including if cycles occur elsewhere.
+At a history of depth $d<k$ with next batch $Q$, use children indexed by $j\in\N$. Child $j$ replays all previously recorded values and gives the single answer $a_{\langle d,j\rangle}$ at every fresh argument in $Q$. Even when the fresh part is empty we retain the child indices. Call a history legal if its recorded values avoid the classes of their arguments. From any legal history at most $|Q|$ child indices are illegal. Each fresh argument rules out at most one index by inequivalence of the transversal.
 
-For an arbitrary diagonal $f$, the function $n\mapsto f(b(n))$ avoids $\varphi_n^p(n)$. With a finite-range $f$ there is a more informative procedure. For a given $n$ start with the list $L=(f(0))$. Query $y=f(t(L,n))$. If $y$ is new, append it to $L$ and repeat. When $y=L_j$ is already on the list, output its position $j$. For a range of cardinality $k$, a repeat occurs within $k$ queries and $j<k$. Had $\varphi_n^p(n)=j$, the source of the last query would eventually be joined to $L_j$, violating the diagonal property. The procedure uses no bound on the number of queries in advance.
-\end{proof}
-Together the lemmas prove the claimed three exact degrees on inputs with a supplied infinite transversal. At the empty oracle the same computable $E_p$ realizes the three \emph{Medvedev} mass problems: the conversions are uniform in solutions of that fixed instance in both directions. In particular the degrees computing a finite-range diagonal for this one relation are exactly the PA degrees. Indeed a bounded DNC function computes a binary DNC function by Jockusch's theorem, with the bound used nonuniformly, and a binary DNC solution suffices in the other direction. It follows that the Turing degrees computing a finite-range diagonal for every nontrivial ceer are also exactly the PA degrees. For the upper bound on an individual computable $E$ one may fix two inequivalent numbers and use Lemma~\ref{upper}.
+Every legal history through depth $k$ has a completion using at most $k$ labels. Use its selected transversal label for each past round, including a round with no new queries. Fill any unused round slots with labels $a_{\langle d,0\rangle}$. The $k$ labels are pairwise inequivalent because their depth indices differ. On every unqueried argument either the first label or the second avoids the class. This argument also covers the empty history.
 
-\section{The strict hierarchy when the labels are unknown}
-\begin{lemma}\label{nonuniform}
-Fix a computable enumeration of a nontrivial $E$. For every fixed $r\ge2$ a single functional, which may depend on $E$ and $r$, computes an $E$-diagonal with at most $r$ labels from any empty-oracle $r$-valued DNC function.
-\end{lemma}
-\begin{proof}
-If $E$ has at least $r$ classes, hard-code $r$ inequivalent representatives and apply Lemma~\ref{upper}, compiling the computable enumeration into ordinary program indices. Otherwise fix a finite complete list of inequivalent representatives. Wait for $x$ to be enumerated as equivalent to one of them and respond with a representative of another class. Two chosen representatives suffice as possible outputs. These choices are made for one fixed computable instance and assert no uniform classification of inputs.
-\end{proof}
+For a putative output $y$ give a finite certificate by either of the following rules.
+\begin{enumerate}
+\item the computation at the node halts with output $y$ before asking another question,
+\item it asks a batch $Q$ and there are $|Q|+1$ distinct child indices with certificates for $y$.
+\end{enumerate}
+A request past the depth limit has no certificate. These finite trees of evidence are c.e.\ uniformly in $n,y$. They record only terminating pieces of simulations and child indices. In particular the enumeration never consults the relation $E$.
 
-If $\D_k\leW D_{\le k+1}$, apply the reduction to the empty oracle. Its preprocessor gives a fixed computable relation. Using Lemma~\ref{nonuniform} with $r=k+1$ before its postprocessor would convert every $(k+1)$-valued DNC function into a $k$-valued one uniformly, contrary to Jockusch. The same argument works if the purported oracle is $D_{\fin}$, since the $r$-label answers are valid finite-range answers. Lemma~\ref{universal} reduces $\D_k$ to $D_{\le k}$. Together with the identity maps that loosen the range requirements this proves the two finite-bound strict comparisons in Theorem~\ref{main}(1).
+At a legal node every certified output is correct. Indeed one of the certifying children must be legal, so descending along legal children ends at an output realized by a valid completion. Conversely, if the computation is correct and finishes within the budget on all valid completions, a certificate exists at every legal node. Induct on the remaining depth. A legal computation cannot stall or overrun the budget because it has a completion. At a query node infinitely many legal children have certificates. Finitely many output values are allowed, so the same value is certified on enough of these children to certify the parent.
 
-It remains to separate finite range from arbitrary range. Suppose that $\D_{\fin}\leW D$. At the empty input oracle fix the resulting computable $E$ and postprocessor $\Phi$. The space
+If the bound held for every $n$, searching for the first root certificate would give a total computable DNC function. Its value at an index for itself gives a contradiction. If only finitely many coordinates failed the bound, hard-code correct values on those coordinates and search on the rest. This proves the first part.
+
+For the upper bound, the repeat procedure in Lemma~\ref{universal} already uses $k+1$ single-query rounds. To obtain the additional property, put all the queries
 \[
-       \mathcal S_E=\prod_{x\in\N}\bigl(\N\setminus[x]_E\bigr)
+       t(L,n), \qquad |L|\le n,\quad L\in\{0,\ldots,n\}^{<\omega},
 \]
-of all its diagonals is a nonempty closed subspace of Baire space and is a Baire space. The functional is total there and takes values in $\D_{\fin}(0^\omega)$. The closed subsets
-\[
-    F_m=\{f\in\mathcal S_E:\ \forall n\ \Phi(f)(n)<m\},
-               \qquad m\ge2,
-\]
-cover $\mathcal S_E$. By the Baire category theorem one $F_m$ contains a nonempty relative cylinder. Fix a legal initial string defining a subcylinder. Overwriting this finite prefix in any diagonal preserves the diagonal property, coordinate by coordinate, and places the result in $F_m$. Thus we would uniformly obtain an $m$-valued DNC function from any diagonal of this $E$. Apply Lemma~\ref{nonuniform} with $r=m+1$ to contradict Jockusch once more. Now $\D_{\fin}\leW D_{\fin}$ by Lemma~\ref{universal}, proving $D\ltW D_{\fin}$.
-
-\section{Paying for the representatives}
-The distinction between given representatives and their existence shows up as exactly one factor of discrete closed choice.
-
-\begin{lemma}\label{absorb}
-On any of the domains considered in Theorem~\ref{main}, $\choice_{\N}\times F\eqW F$ for each corresponding diagonal problem $F$. The construction preserves the number of equivalence classes and never enlarges the cardinality of the output range.
-\end{lemma}
-\begin{proof}
-First turn closed choice on $\N$ into choice from a negatively presented singleton. Track the least number not yet excluded, starting at stage zero and using a finite amount of input at each stage. It eventually equals the least surviving number. Keep the change stages, eliminating each previous one whenever a later change appears, and enumerate all non-change stages as excluded. The only surviving stage $a$ lets us replay the enumeration and recover a valid choice.
-
-For a relation $E$ use a base point $*$ and columns $(n,x)$, all coded as natural numbers. In each column enumerate $E$, and join $(n,0)$ to $*$ for each $n$. Once $n$ is excluded from the singleton, join its entire column to $*$. Take the enumerable equivalence closure. The surviving column $a$ retains exactly the quotient of $E$. Every diagonal $f$ of the new relation labels $*$ by some $(a,y)$ outside the base class, revealing $a$. Send $(a,x)$ to $x$ and all other points to $0$ by a projection $\pi_a$. Equivalence of two points agrees exactly with $E$-equivalence of their projections. Thus $x\mapsto\pi_a(f(a,x))$ is the required diagonal and has no more labels than $f$. The reverse reduction appends an instance of closed choice with a known answer.
+in the initial batch. This includes the empty list. Run the repeat procedure using the stored replies, asking any missing question when it is first needed. The initial batch already pays for the first query, so there is no increase in the bound. Once $n$ exceeds both the size and the largest member of the actual range, every list visited is in this batch.
 \end{proof}
 
-On the domain with at least $k$ classes, the codes of pairwise inequivalent $k$-tuples form a nonempty co-c.e. subset of $\N$ relative to the enumeration. A single call to $\choice_{\N}$ gives a valid tuple. To perform this choice \emph{in parallel} with $\D_k$, prepare one relative DNC instance with slots for all candidate tuples. For every tuple $a$ and input $x$ compile an index $e(a,x)$ which waits for $x\,E\,a_j$ and returns the first enumerated such $j<k$. Its behavior on bad tuples is harmless. Given a surviving tuple and a single DNC solution $h$, return $a_{h(e(a,x))}$. The lower bound follows from Lemmas~\ref{universal} and~\ref{absorb}, since the hard relation has infinitely many classes and the column construction preserves that fact. This proves Theorem~\ref{main}(2).
+The order of quantifiers is important. Infinitely many coordinates have some expensive oracle, yet every fixed oracle can have only finitely many expensive coordinates for the displayed procedure. The size of its first batch is deliberately unrestricted. Under the separate cost measure of individual queries the simple repeat procedure has the optimal worst-case cost $k+1$ as well.
 
-When the number of classes is known to be $m<\infty$, the same closed choice of an inequivalent $m$-tuple supplies a complete transversal. Searching the enumeration for the class of each $x$ terminates, giving the two-label algorithm of Lemma~\ref{nonuniform}. Conversely apply Lemma~\ref{absorb} to a computable $m$-class instance. This proves part (3).
+\section{First-order information and countable parallelization}\label{sec:first}
 
-\section{The first-order part and the unrestricted lower bound}
-We spell out the first-order bound, since it shows why extracting a single integer conceals the range hierarchy. Let a problem with natural-number answers reduce to $D_{\le2}$. For an input fix the computed enumeration $E$ and the postprocessor $H$. A triple $(a,b,j)$ is suitable if $a,b$ are inequivalent and some legal $\{a,b\}$-valued diagonal produces the answer $j$ under $H$. Suitable triples form a nonempty co-c.e. set. To see this, reject $a\,E\,b$ on sight. In Cantor space code candidate diagonals by bits choosing $a$ or $b$. Enumerate the open set witnessing either illegality at some coordinate or a halting output of $H$ different from $j$. The whole compact space is covered exactly when the triple must be rejected, as $H$ halts on every legal name. A finite subcover witnesses coverage. Selecting a surviving triple by $\choice_{\N}$ gives a valid answer. Lemma~\ref{absorb} gives the converse already for $D$, so the first-order parts of all three problems agree.
+\begin{proposition}
+For each $P=D_{m,r}$ the largest Weihrauch degree of a problem with natural-number output reducible to $P$ is $\choice_{\N}$. The same holds for $P^*$. For every $m,r$,
+\[
+              \widehat{D_{m,r}}\eqW\lim,
+\]
+where $\lim$ returns the coordinatewise limit of a pointwise eventually constant sequence in Baire space.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{price}, $P^*$ lies between $\choice_{\N}$ and $\choice_{\N}\times A_2$, since the latter absorbs finite batches. Here $A_2$ is the binary avoidance problem. Suppose a natural-number task reduces to this product. For an input, call $(a,j)$ good if $a$ is valid advice and some legal binary answer leads the postprocessor to output $j$. Reject an excluded $a$ on sight. In Cantor space enumerate the open set of strings witnessing either a forbidden value or a halting output different from $j$. A finite subcover of the whole space is a second reason to reject. When $a$ is valid the postprocessor halts on every legal answer, so compactness shows that these tests reject exactly the bad pairs. Some pair survives, and its $j$ is a correct answer.
 
-For the unrestricted lower bound combine the unbounded part of Lemma~\ref{universal} with Lemma~\ref{absorb}. For strictness we use the result attributed to Ng in the 2025 workshop record \cite[Problem~25(i)(b)]{tianyuan}: some Martin-Löf random $R$ computes no diagonal for a particular computable nontrivial ceer. Every Martin-Löf random computes an unrestricted DNC function \cite{bhk}. If $D\leW\choice_{\N}\times\D_{\N}$, use the computable input of that ceer. Fix any surviving natural-number answer as a constant. The preprocessed DNC oracle is computable; its programs can be translated into ordinary program indices, so $R$ computes a valid solution of that DNC instance. The postprocessor would yield the excluded diagonal. This proves part (4).
+For the parallel lower bound, in each coordinate choose by $\choice_{\N}$ a stage after which that coordinate never changes. Failure of any proposed stage has a finite witness. For the upper bound, simultaneously approximate each closed-choice answer by the least surviving candidate and each binary answer by $0$ until it is forbidden, then by $1$. These are pointwise eventually constant sequences, and the limit solves all calls.
+\end{proof}
 
-\section{Fixed finite bounds in reverse mathematics}
-The uniform hierarchy has a single reverse-mathematical strength when the numerical bound is fixed in advance.
+In particular, at every finite floor $m$ the unrestricted problem has infinitely many distinct finite powers below its finite parallelization. At the level of single natural-number answers this entire distinction disappears.
+
+\section{Fixed bounds, degrees and reverse mathematics}\label{sec:rm}
+
+A degree computes a finite-range diagonal for every nontrivial ceer if and only if it is a PA degree. Already the one computable instance of Theorem~\ref{rounds} suffices for the forward implication. The repeat procedure gives a DNC function bounded by some integer $k$. With this bound fixed nonuniformly, Jockusch's theorem gives a binary DNC function \cite[Theorem~5]{jockusch}. Conversely, on any fixed instance we may choose two inequivalent representatives as constants and apply the first part of Lemma~\ref{universal} with a binary DNC function. The same degree characterization holds for each fixed bound $k\ge2$. This use of nonuniform constants explains how the degree result can coexist with the strict uniform comparisons.
+
 \begin{theorem}
-For each fixed standard $k\ge2$, over $\mathrm{RCA}_0$ the following principle is equivalent to $\WKL$: every nontrivial $\Sigma^0_1$ equivalence relation, with set parameters allowed, has a diagonal taking at most $k$ distinct values. The equivalence still holds if the principle is restricted to relations admitting a specified infinite transversal.
+For each fixed standard $k\ge2$, over $\mathrm{RCA}_0$ the assertion that every nontrivial $\Sigma^0_1$ equivalence relation with set parameters has a diagonal taking at most $k$ values is equivalent to weak König's lemma. The equivalence persists on restricting the assertion to relations with a specified infinite transversal.
 \end{theorem}
 \begin{proof}
-Under $\WKL$, fix two inequivalent representatives. The tree of binary assignments, requiring validity only against equivalences announced so far on the initial segment, is infinite: no number is equivalent to both representatives, and each finite stage leaves at least one choice per coordinate. Any path gives a two-label diagonal. Conversely, with an arbitrary set parameter $p$ build the relation of Lemma~\ref{universal}. Finite paths in its generating graph are $\Sigma^0_1$ witnesses. The distinct sink property follows by induction along a finite undirected path: two vertices joined by such a path have forward orbits with a common point, using at most the path length steps from either end (induct by extending the path one edge). Two distinct sinks therefore remain inequivalent. The bounded-list algorithm terminates in at most $k$ queries and gives a $k$-valued DNC relative to $p$. All these finite constructions are available in $\mathrm{RCA}_0$. For each fixed standard $k$ the principle asserting such a DNC for all parameters implies $\WKL$ over $\mathrm{RCA}_0$, as explained by Dorais, Hirst and Shafer \cite{dhs}. The assumption that $k$ is fixed is part of this statement.
+With weak König's lemma choose two inequivalent representatives and form the binary tree of finite assignments that avoid all violations witnessed by their length. This tree is infinite since each coordinate has at least one permissible choice. A path is a diagonal with two labels.
+
+Conversely, for each set parameter $p$ use the graph of Lemma~\ref{universal} on the rows $\varphi_n^p(n)$. Connectivity has finite $\Sigma^0_1$ witnesses. To see within the base theory that distinct sinks stay apart, follow a finite undirected path from a sink. By induction, the vertex reached after $j$ edges has a forward path of length at most $j$ to this sink. A step against the arrow adds one edge, and a step along the arrow uses uniqueness of the next vertex. A second sink must coincide with the first. The given diagonal allows the bounded procedure of Lemma~\ref{universal} to terminate within $k+1$ queries, producing a $k$-valued DNC function relative to $p$. For each fixed standard $k$ the latter principle implies weak König's lemma over the base theory \cite{dhs}.
 \end{proof}
 
-Thus every prescribed finite bound gives weak König's lemma over the base theory, whereas a single uniform algorithm distinguishes every adjacent pair of bounds.
+A single fixed alphabet thus gives weak König's lemma in reverse mathematics. Uniformly, $D_{2,2}\eqW\choice_{\N}\times\WKL$ by \cite[Corollary~5.3]{bhk}. The fixed-bound argument does not settle the case in which the bound is existentially quantified inside the base theory.
 
-\paragraph{Acknowledgement.} Astra assisted with the functional-graph construction, the category argument for finite range, and preparation and checking of the manuscript.
+\section{Scope of the formal proofs}\label{sec:lean}
+
+The accompanying \href{https://github.com/GhoulRabbit/finite-range-diagonals/tree/v2/lean}{Lean 4 development} uses positive diagrams, partial functional graphs and explicit finite observations. We record how its principal statements meet the named-space assertions of this paper.
+
+\paragraph{Comparison.}
+\texttt{Diag.Spec.classification} proves the one-call comparison for continuous positive families. The formal criterion says that every allowed target range is allowed on the source side and that every finite tuple size both guaranteed and usable on the target side is guaranteed on the source side. The latter sizes form the initial segment through $a(n,s)$. Under range inclusion the two formal conditions are exactly the inequalities in Theorem~\ref{main}.
+
+The quantification over families is equivalent to using positive names. A continuous reduction can be composed with a name for any such family. For each positive fact the witnessing open set is a union of basic observations, and listing those observations for all pairs gives a continuous name, with pauses. Conversely, take the family of all input names on its promised domain. Baire names embed as arrays whose rows each announce their entry at time zero. The formal family quantifier includes this domain. These representation identifications and computability of the explicit positive constructions are arguments in the paper.
+
+\paragraph{Products and bounds.}
+\texttt{Diag.Power.no\_compression} proves that $s$ two-count tests require at least $s$ oracle components with $m$ guaranteed representatives and replies allowed $m+1$ labels. The proof uses interleaved rows, arbitrary positive preprocessors and continuous decoders. The additional avoidance factors in \eqref{eq:strict}, the variable finite batch argument for the range, and countable parallelization are treated in the text. The formal closed-advice obstructions include the infinite-class fusion of Theorem~\ref{counts}.
+
+\paragraph{Queries.}
+The formal repeat decoder proves termination and correctness for every finite palette, including eventual determination by the speculative batch. The lower bound uses finite-query computation trees, with a partial terminal value, and a computable enumeration of the certificate outputs as an explicit hypothesis. The formal proof eliminates the trees and diagonalizes against partial recursive codes. The interpretation of a machine as such a tree, the enumeration by dovetailing, and the finite-exception argument are given in Section~\ref{sec:rounds}. The Turing degree and reverse-mathematical comparisons are made in the text.
+
+\section*{Acknowledgment}
+Astra developed the graph construction and initial range arguments in the \href{https://github.com/GhoulRabbit/finite-range-diagonals/tree/e9456dfb3953ab4a5f3561af7cd56086179e015a}{first version}. For this revision, Astra developed the two-parameter comparison, the class-count and finite-product arguments, and the adaptive-round bounds, wrote the Lean proofs, ran the verification, checked the literature and revised the manuscript. Lean checks the statements described above.
+
+
 \begin{thebibliography}{9}
 \setlength{\itemsep}{1bp}\setlength{\parskip}{0pt}
 \bibitem{tianyuan} G. Barmpalias et al., \emph{Open problems in computability theory and descriptive set theory}, Tianyuan Workshop (2025), Problem~25 (N. Bazhenov), \href{https://arxiv.org/pdf/2507.03972#page=8}{arXiv:2507.03972, pp.~8--9}.
