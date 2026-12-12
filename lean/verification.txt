@@ -1,0 +1,198 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+All local modules rebuilt in an empty object directory.
+Dependency and toolchain pins are in lakefile.toml and lean-toolchain.
+Compiler option: -DwarningAsError=true
+
+DiagAdvice.lean  SHA-256 4aca4c5ba2715c728ec91fe22fc151ba3bb7931c72c050ce23a7a708bd92a830
+  Diag.Advice.obstruct [Classical.choice, Quot.sound, propext]
+DiagAnchors.lean  SHA-256 d0a21fe240ad6a1c2042101b65dbb22ab16911861b588e2c90325ae2039736d3
+  Diag.View.cut [propext]
+  Diag.Patch.two [Classical.choice, Quot.sound, propext]
+  Diag.Patch.extend_set [propext]
+  Diag.Patch.persistent [Classical.choice, Quot.sound, propext]
+  Diag.Patch.extra [Classical.choice, Quot.sound, propext]
+  Diag.Patch.block [Classical.choice, Quot.sound, propext]
+  Diag.Patch.Block.domain []
+DiagApply.lean  SHA-256 262e7da236959d7dfdcfdc0127e180bf9526602c1b0f64cc12e12dc29cc79f32
+  Diag.decode_continuous [Classical.choice, Quot.sound, propext]
+  Diag.strict_step [Classical.choice, Quot.sound, propext]
+  Diag.strict_finite [Classical.choice, Quot.sound, propext]
+DiagBatch.lean  SHA-256 71396e70c4fae6f261496cdbc2b48a0aa59fa8fd7c67c3acccf6401abd4ba21b
+  Diag.Batch.old [Quot.sound, propext]
+  Diag.Batch.new [Quot.sound, propext]
+  Diag.Batch.Frame.pad [Classical.choice, Quot.sound, propext]
+  Diag.Batch.Frame.extend [Quot.sound, propext]
+  Diag.Batch.Frame.one_bad [Classical.choice, Quot.sound, propext]
+  Diag.Batch.Frame.often_safe [Classical.choice, Quot.sound, propext]
+  Diag.Batch.Frame.good_vote [Classical.choice, Quot.sound, propext]
+DiagBoost.lean  SHA-256 235463b66b32deae55c63c138c81608275a3a1828496bac2390908a49ce2973d
+  Diag.Wide.good_number [Classical.choice, Quot.sound, propext]
+  Diag.Wide.signals [Classical.choice, Quot.sound, propext]
+  Diag.Wide.persist [Classical.choice, Quot.sound, propext]
+  Diag.Wide.graph_open [Classical.choice, Quot.sound, propext]
+  Diag.Wide.positive_lifted [Classical.choice, Quot.sound, propext]
+  Diag.Wide.large [Classical.choice, Quot.sound, propext]
+  Diag.Wide.recovers [Classical.choice, Quot.sound, propext]
+  Diag.Wide.extract_open [Classical.choice, Quot.sound, propext]
+DiagBound.lean  SHA-256 b1c500137b0ee4e672559a5f3037a73da4ba266be896bd71905fab6a04616924
+  Diag.Family.bounded_patch [Classical.choice, Quot.sound, propext]
+DiagChambers.lean  SHA-256 cdcc5bc5adf7c17703c2aa0540b0c621ae4dabc89e2b22d67e84bc8c62e9e0df
+  Diag.Power.patch [Classical.choice, Quot.sound, propext]
+  Diag.Power.loses [Classical.choice, Quot.sound, propext]
+  Diag.Power.holds [Classical.choice, Quot.sound, propext]
+  Diag.Power.start [Classical.choice, Quot.sound, propext]
+DiagColumns.lean  SHA-256 afe8d97253a5936ae2d89e8d1f898545920cfe1eb4d7a3e4ec17fb0271661edc
+  Diag.Column.back [Classical.choice, Quot.sound, propext]
+  Diag.Column.base [propext]
+  Diag.Column.eqv [propext]
+  Diag.Column.keep [Classical.choice, Quot.sound, propext]
+  Diag.Column.reveals [Classical.choice, Quot.sound, propext]
+  Diag.Column.projects [Classical.choice, Quot.sound, propext]
+  Diag.Column.costs [propext]
+  Diag.Column.tracks [Classical.choice, Quot.sound, propext]
+  Diag.Column.zero_on_change [Classical.choice, Quot.sound, propext]
+  Diag.Column.positive [Classical.choice, Quot.sound, propext]
+DiagCounts.lean  SHA-256 98bf7b95b74e4aa081248785ce9b2b03302d22a53c6f2a5cf8854414e744594f
+  Diag.Counts.count_full [propext]
+  Diag.Counts.count_hole [Quot.sound, propext]
+  Diag.Counts.stable [Classical.choice, Quot.sound, propext]
+  Diag.Counts.obstruction [Classical.choice, Quot.sound, propext]
+DiagEdges.lean  SHA-256 217401f605c34a012aa769343d0b99034568a843d7582102da27aceaadbcc9c9
+  Diag.separate [propext]
+  Diag.components_open [Quot.sound, propext]
+  Diag.reach_edge []
+  Diag.sinks []
+DiagFloors.lean  SHA-256 e374a36280976ef0ba1834bdd513c2fc0086b69b3ede1b70ff023d98148f1473
+  Diag.Wide.choose [Classical.choice, Quot.sound, propext]
+  Diag.Wide.lost [Classical.choice, Quot.sound, propext]
+  Diag.Wide.unique [Classical.choice, Quot.sound, propext]
+  Diag.Wide.replay [Classical.choice, Quot.sound, propext]
+  Diag.Wide.strict_floor [Classical.choice, Quot.sound, propext]
+DiagInfinite.lean  SHA-256 f83a9b97033164e29f94d76acfda6ed82ebdc86cd68606896ec149c4353a32fb
+  Diag.infinite_classes [Classical.choice, propext]
+  Diag.Sparse.sparse_test [Quot.sound, propext]
+  Diag.Sparse.later [Quot.sound, propext]
+  Diag.Sparse.covers [Quot.sound, propext]
+  Diag.Sparse.lost_somewhere [Classical.choice, Quot.sound, propext]
+  Diag.Sparse.obstruction [Classical.choice, Quot.sound, propext]
+DiagJump.lean  SHA-256 900c7857f211874f568199fa0377d35cccad481c2d4fa29962af7bcaada74f41
+  Diag.Power.conflict [Classical.choice, Quot.sound, propext]
+  Diag.Power.jump [Classical.choice, Quot.sound, propext]
+DiagLower.lean  SHA-256 b1d75d50bd5852bf8fb46ce401eca34a86bfdf07ae6f731da6635efa5b58d04e
+  Diag.Spec.fixed_test [Classical.choice, Quot.sound, propext]
+  Diag.Spec.finite_test [Classical.choice, Quot.sound, propext]
+  Diag.Spec.range_test [Classical.choice, Quot.sound, propext]
+  Diag.Spec.floor_test [Classical.choice, Quot.sound, propext]
+  Diag.Spec.necessity [Classical.choice, Quot.sound, propext]
+DiagMain.lean  SHA-256 996aed54467334ba556aabc349601b55fdabb60a1ce4654fad12a5d708444949
+  Diag.Spec.direct [propext]
+  Diag.Spec.promote [Classical.choice, Quot.sound, propext]
+  Diag.Spec.sufficiency [Classical.choice, Quot.sound, propext]
+  Diag.Spec.classification [Classical.choice, Quot.sound, propext]
+DiagPanels.lean  SHA-256 7fea6be07139835352ed3b1a9faca8509080b27d9ce41a1e69f6a3e4c8d5b60a
+  Diag.Power.panel_row [Classical.choice, Quot.sound, propext]
+  Diag.Power.no_hole [Classical.choice, Quot.sound, propext]
+  Diag.Power.legal [Classical.choice, Quot.sound, propext]
+  Diag.Power.same [propext]
+  Diag.Power.inside [propext]
+  Diag.Power.near [Classical.choice, Quot.sound, propext]
+  Diag.Power.spoil [Classical.choice, Quot.sound, propext]
+DiagPatch.lean  SHA-256 3de669d161bd81fdce43d06bddc540a34d385159d91115b4cda68a5b6a007373
+  Diag.from_zero [Quot.sound, propext]
+  Diag.Patch.finite_to_patch [Classical.choice, Quot.sound, propext]
+  Diag.Patch.fixed_to_patch [Quot.sound, propext]
+  Diag.Patch.Accepts.reply [propext]
+  Diag.Patch.default_response [Classical.choice, Quot.sound, propext]
+  Diag.Patch.join_left []
+  Diag.Patch.join_right []
+DiagPowers.lean  SHA-256 d334e7889bd952beccc6fad0a3d780632205f90d659f9e1551b954d8b51ee238
+  Diag.Power.advance [Classical.choice, Quot.sound, propext]
+  Diag.Power.no_compression [Classical.choice, Quot.sound, propext]
+DiagPrefix.lean  SHA-256 d6e683b5901a5c9bd86ff02f6e752a655d2686846567fc4b7b05fe605ddc732a
+  Diag.fuse [Classical.choice, Quot.sound, propext]
+  Diag.dense_meet [Classical.choice, Quot.sound, propext]
+  Diag.often_colour [Classical.choice, Quot.sound, propext]
+  Diag.accumulate [Classical.choice, Quot.sound, propext]
+  Diag.common [Classical.choice, Quot.sound, propext]
+  Diag.Match.self []
+  Diag.Match.symm []
+  Diag.Match.trans []
+  Diag.Match.cut []
+DiagPrograms.lean  SHA-256 c2de081050fdff6caf4b2f099429040c751a3cf739c2627669761e60146bbfc1
+  Diag.Batch.diagonal_round [Classical.choice, Quot.sound, propext]
+  Diag.Batch.expensive [Classical.choice, Quot.sound, propext]
+DiagRange.lean  SHA-256 5784153ab42f88cf177f9b315e453236a730252e7623cb52f27ca5e4457ac305
+  Diag.Patch.together [Classical.choice, Quot.sound, propext]
+  Diag.Patch.compact_palette [Classical.choice, Quot.sound, propext]
+  Diag.Patch.impossible [Classical.choice, Quot.sound, propext]
+  Diag.adjacent [Classical.choice, Quot.sound, propext]
+  Diag.finite_range [Classical.choice, Quot.sound, propext]
+DiagRegular.lean  SHA-256 9e7c1e5e921d0d0634677fe51457b6c546a89b4e20a90b1873e470cf4254b3a2
+  Diag.Family.regular_near [Classical.choice, Quot.sound, propext]
+  Diag.Family.Regular.secure [Classical.choice, Quot.sound, propext]
+  Diag.Family.Regular.secure_set [Classical.choice, Quot.sound, propext]
+  Diag.Family.possible [Classical.choice, Quot.sound, propext]
+  Diag.Family.regular_blank [Classical.choice, Quot.sound, propext]
+  Diag.Family.regular_late [Classical.choice, Quot.sound, propext]
+  Diag.Family.closed [Quot.sound, propext]
+DiagRepeat.lean  SHA-256 a4b7b610f1ca0856abb8889ddf233f222a4ca75c1829cf94e61f64ac8cdf194e
+  Diag.Universal.length_record [Classical.choice, Quot.sound, propext]
+  Diag.Universal.obtained [Classical.choice, Quot.sound, propext]
+  Diag.Universal.fresh [Classical.choice, Quot.sound, propext]
+  Diag.Universal.repeat_by [Classical.choice, Quot.sound, propext]
+  Diag.Universal.first [Classical.choice, Quot.sound, propext]
+  Diag.Universal.bounded_decode [Classical.choice, Quot.sound, propext]
+  Diag.Universal.agree_history [Classical.choice, Quot.sound, propext]
+  Diag.Universal.replay [Classical.choice, Quot.sound, propext]
+  Diag.Universal.continuous_at [Classical.choice, Quot.sound, propext]
+DiagSignal.lean  SHA-256 23a8aeb63d306d316a834786f148e10d16ead4dd4c10823cc35128076b44c555
+  Diag.prompt_blank [Quot.sound, propext]
+  Diag.prompt_match [Quot.sound, propext]
+  Diag.prompt_forbid [propext]
+  Diag.clash [Quot.sound, propext]
+  Diag.Uses.bound [Classical.choice, Quot.sound, propext]
+  Diag.uses_mono [propext]
+  Diag.Forbid.unique []
+  Diag.Match.view []
+DiagSingleton.lean  SHA-256 02089579ded1452f4aa1f3d993ecd75fc8330e730768c5fefa369bce1d11ad98
+  Diag.Closed.move [propext]
+  Diag.Closed.exists_survivor [Classical.choice, Quot.sound, propext]
+  Diag.Closed.unique [Classical.choice, Quot.sound, propext]
+  Diag.Closed.excluded [Classical.choice, Quot.sound, propext]
+  Diag.Closed.wins [Classical.choice, Quot.sound, propext]
+  Diag.Closed.reject [Classical.choice, Quot.sound, propext]
+  Diag.View.flip []
+  Diag.View.join []
+  Diag.Closed.visible []
+DiagSpec.lean  SHA-256 80b0263ef52925b4e3fcf5fd8a9baeecd8c66c0f9bb2adc7baa85d51074c4fd8
+  Diag.Cap.grant [propext]
+  Diag.Cap.relax [propext]
+  Diag.Cap.cut []
+  Diag.Cap.finite_of_ne []
+  Diag.Spec.two []
+  Diag.Spec.cut []
+  Diag.Spec.shorter []
+DiagSpeculation.lean  SHA-256 a00039beb089598f03c3ad68400eaff104bc7d6a3579bfd8ed24da1829e08b4d
+  Diag.Universal.menus_complete [Classical.choice, Quot.sound, propext]
+  Diag.Universal.eventual [Classical.choice, Quot.sound, propext]
+DiagSync.lean  SHA-256 5835b7ec77ba20e3f090f0840c4bccb35c5580f3177f15987e2eb1933c5eb9f4
+  Diag.Power.synchronize [Classical.choice, Quot.sound, propext]
+  Diag.Power.large_sync [Classical.choice, Quot.sound, propext]
+  Diag.Power.small_sync [Classical.choice, Quot.sound, propext]
+  Diag.Power.boards [Classical.choice, Quot.sound, propext]
+DiagUniversal.lean  SHA-256 6a805fe9d3fc989a1849235862d922c1f778ca4d3007533d70d52523720a0f26
+  Diag.Universal.slot_injective [Classical.choice, Quot.sound, propext]
+  Diag.Universal.unique [Classical.choice, Quot.sound, propext]
+  Diag.Universal.sink [Classical.choice, Quot.sound, propext]
+  Diag.Universal.transversal [Classical.choice, Quot.sound, propext]
+  Diag.Universal.open_event [Quot.sound, propext]
+  Diag.Universal.positive [Classical.choice, Quot.sound, propext]
+  Diag.Universal.raw_avoid [Classical.choice, Quot.sound, propext]
+  Diag.Universal.decode [Classical.choice, Quot.sound, propext]
+DiagVote.lean  SHA-256 0c8355eb7d047a4bc11729fbe3f0373a2cab844942cae283e9f5d526b2791c6f
+  Diag.Batch.Tree.many [Classical.choice, propext]
+  Diag.Batch.Tree.votes [Classical.choice, Quot.sound, propext]
+  Diag.Batch.Tree.eliminate [Classical.choice, Quot.sound, propext]
+
+30 local modules passed.
+Exit status 0.
