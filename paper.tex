@@ -18,7 +18,7 @@
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Finite-range diagonals\\of enumerable equivalence relations\par}
-\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}Version 2, 12 December 2026\quad (first posted 6 December 2026)
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}Version 2.1, 13 December 2026\quad (first posted 6 December 2026)
 \end{center}
 \noindent\textbf{Abstract.}
 A diagonal of an equivalence relation sends every input outside its own class. We classify the Weihrauch reductions between all such problems with a lower bound on the number of classes and an upper bound on the number of output labels. The classification includes infinitely many classes, an unspecified finite range, and unrestricted answers. The same two inequalities characterize reducibility to a finite batch, even for continuous reductions. For a finite class lower bound, finite powers either collapse at the first instance or increase strictly at every step. The latter conclusion holds already when the hard instances have just two possible class counts. On one computably enumerable relation with a computable infinite transversal, converting a diagonal with at most $k$ labels to a $k$-valued diagonally noncomputable function takes exactly $k+1$ rounds in the worst case, even with arbitrarily large finite batches. One algorithm attains this bound and uses one round eventually on each fixed diagonal.
@@ -61,7 +61,7 @@ Hence the same criterion compares the two finite parallelizations. In particular
 \]
 \end{theorem}
 
-The first inequality on the parameters compares range requirements. The second compares the number of representatives that can usefully be demanded at the given range. For example $D_{3,5}$ and $D_{4,6}$ are incomparable. There is no further change along the class axis of $D_{m,5}$ once $m$ reaches five.
+The first inequality on the parameters compares range requirements. The second compares the number of representatives that can usefully be demanded at the given range. For example, $D_{3,6}$ and $D_{4,5}$ are incomparable. In the displayed order, the second test fails since $3<4$. In the reverse order, the first fails since $5<6$. Interchanging the range bounds gives $D_{4,6}\ltW D_{3,5}$, since both tests then hold in just the displayed direction. There is no further change along the class axis of $D_{m,5}$ once $m$ reaches five.
 
 \begin{theorem}[Finite products]\label{powers}
 Fix $m<\infty$ and write $P=D_{m,r}$. If $c(r)\le m$, then $P^*\eqW P$. If $c(r)>m$, then for every $d\ge1$,
@@ -334,10 +334,10 @@ A single fixed alphabet thus gives weak König's lemma in reverse mathematics. U
 
 \section{Scope of the formal proofs}\label{sec:lean}
 
-The accompanying \href{https://github.com/GhoulRabbit/finite-range-diagonals/tree/v2/lean}{Lean 4 development} uses positive diagrams, partial functional graphs and explicit finite observations. We record how its principal statements meet the named-space assertions of this paper.
+The accompanying \href{https://github.com/GhoulRabbit/finite-range-diagonals/tree/main/lean}{Lean 4 development} uses positive diagrams, partial functional graphs and explicit finite observations. We record how its principal statements meet the named-space assertions of this paper.
 
 \paragraph{Comparison.}
-\texttt{Diag.Spec.classification} proves the one-call comparison for continuous positive families. The formal criterion says that every allowed target range is allowed on the source side and that every finite tuple size both guaranteed and usable on the target side is guaranteed on the source side. The latter sizes form the initial segment through $a(n,s)$. Under range inclusion the two formal conditions are exactly the inequalities in Theorem~\ref{main}.
+\texttt{Diag.Spec.classification} proves the one-call comparison for continuous positive families. The formal criterion says that every allowed target range is allowed on the source side and that every finite tuple size both guaranteed and usable on the target side is guaranteed on the source side. The latter sizes form the initial segment through $a(n,s)$. Under range inclusion the two formal conditions are exactly the inequalities in Theorem~\ref{main}. The file \texttt{DiagExamples.lean} derives the integer criterion from this equivalence and checks both examples following the theorem.
 
 The quantification over families is equivalent to using positive names. A continuous reduction can be composed with a name for any such family. For each positive fact the witnessing open set is a union of basic observations, and listing those observations for all pairs gives a continuous name, with pauses. Conversely, take the family of all input names on its promised domain. Baire names embed as arrays whose rows each announce their entry at time zero. The formal family quantifier includes this domain. These representation identifications and computability of the explicit positive constructions are arguments in the paper.
 
@@ -348,7 +348,7 @@ The quantification over families is equivalent to using positive names. A contin
 The formal repeat decoder proves termination and correctness for every finite palette, including eventual determination by the speculative batch. The lower bound uses finite-query computation trees, with a partial terminal value, and a computable enumeration of the certificate outputs as an explicit hypothesis. The formal proof eliminates the trees and diagonalizes against partial recursive codes. The interpretation of a machine as such a tree, the enumeration by dovetailing, and the finite-exception argument are given in Section~\ref{sec:rounds}. The Turing degree and reverse-mathematical comparisons are made in the text.
 
 \section*{Acknowledgment}
-Astra developed the graph construction and initial range arguments in the \href{https://github.com/GhoulRabbit/finite-range-diagonals/tree/e9456dfb3953ab4a5f3561af7cd56086179e015a}{first version}. For this revision, Astra developed the two-parameter comparison, the class-count and finite-product arguments, and the adaptive-round bounds, wrote the Lean proofs, ran the verification, checked the literature and revised the manuscript. Lean checks the statements described above.
+Astra developed the graph construction and initial range arguments in the \href{https://github.com/GhoulRabbit/finite-range-diagonals/tree/e9456dfb3953ab4a5f3561af7cd56086179e015a}{first version}. For version 2, Astra developed the two-parameter comparison, the class-count and finite-product arguments, and the adaptive-round bounds, wrote the Lean proofs, ran the verification, checked the literature and revised the manuscript. In version 2.1 Astra corrected the example following Theorem~\ref{main} and formalized both comparisons. The theorem and its proof are unchanged.
 
 
 \begin{thebibliography}{9}
@@ -360,3 +360,4 @@ Astra developed the graph construction and initial range arguments in the \href{
 \bibitem{dhs} F. G. Dorais, J. L. Hirst and P. Shafer, \emph{Comparing the strength of diagonally nonrecursive functions in the absence of $\Sigma^0_2$ induction}, J. Symbolic Logic \textbf{80} (2015), 1211--1235, \href{https://arxiv.org/abs/1401.3823}{arXiv:1401.3823}.
 \end{thebibliography}
 \end{document}
+
