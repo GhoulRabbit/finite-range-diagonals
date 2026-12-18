@@ -1,11 +1,9 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
-\setlength{\emergencystretch}{2em}\raggedbottom\widowpenalty=6500\clubpenalty=6500
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\N}{\mathbb N}\newcommand{\D}{\mathrm{DNC}}\newcommand{\choice}{\mathrm C}
@@ -15,10 +13,18 @@
 \hypersetup{pdftitle={Finite-range diagonals of enumerable equivalence relations},pdfauthor={Zirun Nie},pdflang={en}}
 \newcommand{\leC}{\le_{\mathrm W}^{\mathrm c}}
 \newcommand{\ACC}{\mathrm{ACC}_{\N}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Finite-range diagonals\\of enumerable equivalence relations\par}
-\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}Version 2.1, 13 December 2026\quad (first posted 6 December 2026)
+{\fontsize{19bp}{23bp}\selectfont\bfseries Finite-range diagonals\\ of enumerable equivalence relations\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 2.1, 13 December 2026\quad (first posted 6 December 2026)
 \end{center}
 \noindent\textbf{Abstract.}
 A diagonal of an equivalence relation sends every input outside its own class. We classify the Weihrauch reductions between all such problems with a lower bound on the number of classes and an upper bound on the number of output labels. The classification includes infinitely many classes, an unspecified finite range, and unrestricted answers. The same two inequalities characterize reducibility to a finite batch, even for continuous reductions. For a finite class lower bound, finite powers either collapse at the first instance or increase strictly at every step. The latter conclusion holds already when the hard instances have just two possible class counts. On one computably enumerable relation with a computable infinite transversal, converting a diagonal with at most $k$ labels to a $k$-valued diagonally noncomputable function takes exactly $k+1$ rounds in the worst case, even with arbitrarily large finite batches. One algorithm attains this bound and uses one round eventually on each fixed diagonal.
@@ -360,4 +366,3 @@ Astra developed the graph construction and initial range arguments in the \href{
 \bibitem{dhs} F. G. Dorais, J. L. Hirst and P. Shafer, \emph{Comparing the strength of diagonally nonrecursive functions in the absence of $\Sigma^0_2$ induction}, J. Symbolic Logic \textbf{80} (2015), 1211--1235, \href{https://arxiv.org/abs/1401.3823}{arXiv:1401.3823}.
 \end{thebibliography}
 \end{document}
-
