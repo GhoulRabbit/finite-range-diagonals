@@ -31,7 +31,7 @@ A diagonal of an equivalence relation sends every input outside its own class. W
 
 \smallskip\noindent\textit{Keywords.} Computably enumerable equivalence relations, Weihrauch degrees, finite products, diagonal noncomputability, oracle queries.
 
-\section{The price of one more instance}
+\section{Finite powers of diagonal problems}
 
 Given two inequivalent numbers $a,b$, one can send every member of $[a]_E$ to $b$ and every other number to $a$. This gives a \emph{diagonal} of $E$, a total function $f$ satisfying $x\mathrel{\not E}f(x)$ for all $x$. Now imagine being shown equivalent pairs one at a time. Even with $a,b$ in hand, which output should one give a number $x$ that has yet to appear in either class? If there are exactly two classes, waiting settles the question. The possibility of a third class changes the problem. In fact, for unrestricted diagonals, a single oracle call does not suffice to handle \emph{two} such inputs, even when the oracle may be asked about an arbitrary nontrivial equivalence relation.
 
@@ -42,7 +42,7 @@ An input lists the true pairs of an equivalence relation on $\N=\{0,1,\ldots\}$,
 
 Write $P^d$ for $d$ simultaneous instances and $P^*$ for a finite list whose length is part of the input. A batch sent to $P^*$ can thus have input-dependent length. In $\widehat P$ the list has length $\omega$. The product $P\times Q$ asks for both answers in parallel. Write $\choice_{\N}$ for the choice of a number from a nonempty set presented by enumerating its complement.
 
-\paragraph{The two parameters.}
+\paragraph{Range and class parameters.}
 The domain of $D_{m,r}$ consists of equivalence relations with at least $m$ classes, where $2\le m\le\infty$. The value $\infty$ promises infinitely many classes. No representatives come with this promise. Order the output restrictions by increasing permissiveness,
 \[
    2<3<4<\cdots<\fin<\omega .
@@ -151,7 +151,7 @@ Remove from the cylinder the boundaries of the open sets $u\,E^i_p\,v$, for all 
 
 Thus for $p\in G$ in the current cylinder, and for all legal replies extending the strings, $H(p,g)$ is bounded by $k$. For the first case the replies must themselves use at most $k+1$ labels. For the second we may freely restrict each tail after $\sigma_i$ to a small alphabet.
 
-\paragraph{Which components require synchronization?}
+\paragraph{Synchronization of components}
 Process the finitely many relations one at a time. Choose the largest $\ell\le k+1$ attained as a number of inequivalent representatives for the current component on some regular input of the current cylinder. We have $\ell\ge2$. Fix such a tuple and shrink about that regular input until it stays inequivalent throughout the cylinder. If $\ell<k+1$, the tuple is complete on all remaining regular inputs by maximality. Mark the other components as large. Subsequent shrinking preserves all these properties.
 
 Choose a row $x$ outside the fixed input coordinates. There is a regular $p$ in the cylinder with row $x$ silent, by density in the finer topology. For each $j<k$ choose regular $p_{t,j}$ in the cylinder with $j$ announced on row $x$ at a time at least $t$, agreeing with $p$ on the first $t$ whole rows other than $x$. These choices impose just finitely many states. The $p_{t,j}$ converge to $p$ in the ordinary topology, uniformly over $j<k$.
@@ -342,7 +342,7 @@ A single fixed alphabet thus gives weak König's lemma in reverse mathematics. U
 
 The accompanying \href{https://github.com/GhoulRabbit/finite-range-diagonals/tree/main/lean}{Lean 4 development} uses positive diagrams, partial functional graphs and explicit finite observations. We record how its principal statements meet the named-space assertions of this paper.
 
-\paragraph{Comparison.}
+\paragraph{Comparison of reductions.}
 \texttt{Diag.Spec.classification} proves the one-call comparison for continuous positive families. The formal criterion says that every allowed target range is allowed on the source side and that every finite tuple size both guaranteed and usable on the target side is guaranteed on the source side. The latter sizes form the initial segment through $a(n,s)$. Under range inclusion the two formal conditions are exactly the inequalities in Theorem~\ref{main}. The file \texttt{DiagExamples.lean} derives the integer criterion from this equivalence and checks both examples following the theorem.
 
 The quantification over families is equivalent to using positive names. A continuous reduction can be composed with a name for any such family. For each positive fact the witnessing open set is a union of basic observations, and listing those observations for all pairs gives a continuous name, with pauses. Conversely, take the family of all input names on its promised domain. Baire names embed as arrays whose rows each announce their entry at time zero. The formal family quantifier includes this domain. These representation identifications and computability of the explicit positive constructions are arguments in the paper.
@@ -350,12 +350,11 @@ The quantification over families is equivalent to using positive names. A contin
 \paragraph{Products and bounds.}
 \texttt{Diag.Power.no\_compression} proves that $s$ two-count tests require at least $s$ oracle components with $m$ guaranteed representatives and replies allowed $m+1$ labels. The proof uses interleaved rows, arbitrary positive preprocessors and continuous decoders. The additional avoidance factors in \eqref{eq:strict}, the variable finite batch argument for the range, and countable parallelization are treated in the text. The formal closed-advice obstructions include the infinite-class fusion of Theorem~\ref{counts}.
 
-\paragraph{Queries.}
+\paragraph{Query bounds.}
 The formal repeat decoder proves termination and correctness for every finite palette, including eventual determination by the speculative batch. The lower bound uses finite-query computation trees, with a partial terminal value, and a computable enumeration of the certificate outputs as an explicit hypothesis. The formal proof eliminates the trees and diagonalizes against partial recursive codes. The interpretation of a machine as such a tree, the enumeration by dovetailing, and the finite-exception argument are given in Section~\ref{sec:rounds}. The Turing degree and reverse-mathematical comparisons are made in the text.
 
 \section*{Acknowledgment}
-Astra developed the graph construction and initial range arguments in the \href{https://github.com/GhoulRabbit/finite-range-diagonals/tree/e9456dfb3953ab4a5f3561af7cd56086179e015a}{first version}. For version 2, Astra developed the two-parameter comparison, the class-count and finite-product arguments, and the adaptive-round bounds, wrote the Lean proofs, ran the verification, checked the literature and revised the manuscript. In version 2.1 Astra corrected the example following Theorem~\ref{main} and formalized both comparisons. The theorem and its proof are unchanged.
-
+Astra, an AI assistant from OpenAI, developed the graph construction and initial range arguments in the \href{https://github.com/GhoulRabbit/finite-range-diagonals/tree/e9456dfb3953ab4a5f3561af7cd56086179e015a}{first version}. For version 2, Astra developed the two-parameter comparison, the class-count and finite-product arguments, and the adaptive-round bounds, wrote the Lean proofs, ran the verification, checked the literature and revised the manuscript. In version 2.1 Astra corrected the example following Theorem~\ref{main} and formalized both comparisons. The theorem and its proof are unchanged.
 
 \begin{thebibliography}{9}
 \setlength{\itemsep}{1bp}\setlength{\parskip}{0pt}
